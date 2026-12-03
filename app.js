@@ -11,7 +11,7 @@ function writeCart(items) {
 function updateCartCount() {
   const n = readCart().reduce((sum, item) => sum + item.qty, 0);
   document.querySelectorAll("[data-cart-count]").forEach((el) => {
-    el.textContent = `Bag ${n}`;
+    el.textContent = `Hold ${n}`;
   });
 }
 function addItem(product) {
@@ -22,7 +22,7 @@ function addItem(product) {
   writeCart(items);
   const toast = document.querySelector(".toast");
   if (toast) {
-    toast.textContent = `${product.name} / ${product.size} added`;
+    toast.textContent = `${product.name} / ${product.size} logged`;
     toast.style.display = "block";
     setTimeout(() => { toast.style.display = "none"; }, 1800);
   }
@@ -50,7 +50,7 @@ function renderCart() {
   if (!root) return;
   const items = readCart();
   if (!items.length) {
-    root.innerHTML = `<p class="muted">Your bag is empty. The algorithm has nothing to hide.</p>`;
+    root.innerHTML = `<p class="muted">Hold empty. No item on file.</p>`;
     return;
   }
   const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);
@@ -60,14 +60,14 @@ function renderCart() {
         <img class="bag-thumb" src="${item.image || ""}" alt="${item.name}" />
         <div class="bag-copy">
           <strong>${item.name}</strong>
-          <div class="tag">Size ${item.size} · Qty ${item.qty}</div>
+          <div class="tag">Size ${item.size} · Qty ${item.qty} · logged</div>
         </div>
         <div class="bag-price">${money(item.price * item.qty)}</div>
       </div>
     `).join("")}
-    <div class="card-body"><strong>Total</strong><strong>${money(total)}</strong></div>
-    <p class="notice">Checkout is not connected yet. This bag is a demo so you can see the flow. When you are ready, swap this for Shopify, Square, or Stripe.</p>
-    <button class="btn" id="clear-cart" type="button">Clear bag</button>
+    <div class="card-body"><strong>Total on file</strong><strong>${money(total)}</strong></div>
+    <p class="notice">Checkout: not connected. This hold demonstrates the flow. No payment rail is assigned. When one is assigned, replace this hold with Shopify, Square, or Stripe.</p>
+    <button class="btn" id="clear-cart" type="button">Clear hold</button>
   `;
   document.getElementById("clear-cart")?.addEventListener("click", () => {
     writeCart([]);
@@ -94,8 +94,8 @@ document.addEventListener("DOMContentLoaded", () => {
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
     const data = new FormData(form);
-    const subject = encodeURIComponent("Shadowbanned inquiry");
-    const body = encodeURIComponent(`Name: ${data.get("name")}\nEmail: ${data.get("email")}\n\n${data.get("message")}`);
+    const subject = encodeURIComponent("SB-001 inquiry");
+    const body = encodeURIComponent(`NAME: ${data.get("name")}\nEMAIL: ${data.get("email")}\n\nREQUIREMENT:\n${data.get("message")}`);
     window.location.href = `mailto:info@shadowbanned.com?subject=${subject}&body=${body}`;
   });
 });
