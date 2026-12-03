@@ -8,17 +8,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body>
   <header class="nav">
     <a class="logo" href="index.html"><img src="logo.png" alt="Shadowbanned" /></a>
     <button class="menu-toggle" type="button" aria-label="Menu">Menu</button>
     <nav class="nav-links">
-      <a href="shop.html">Shop</a>
-      <a href="lookbook.html">Lookbook</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+      <a href="#shop">Shop</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
     </nav>
     <a class="cart-pill" href="cart.html" data-cart-count>Bag 0</a>
   </header>
@@ -30,7 +30,7 @@
       <span>Drop 01</span>
     </div>
 
-    <section class="hero">
+    <section id="campaign" class="hero">
       <div class="hero-copy">
         <div class="logo-slot">
           <img class="hero-logo" src="images/nyfw.png" alt="Shadowbanned NYFW F/W 2027" />
@@ -50,7 +50,7 @@
           <li><span class="redact">New York, Los Angeles, and Miami.</span></li>
         </ol>
         <div class="actions">
-          <a class="btn" href="shop.html">Shop</a>
+          <a class="btn" href="#shop">Shop</a>
         </div>
       </div>
       <div class="hero-visual">
@@ -61,36 +61,6 @@
     </section>
 
     <div class="marquee"><span>SB-001 SPEC * 480 GSM COTTON FRENCH TERRY * 100% COTTON * DIAGONAL LOOPBACK FRENCH TERRY * OVERSIZED FIT * DOUBLE NEEDLE STITCHED SHOULDERS, WAIST AND CUFFS * ULTRA HEAVYWEIGHT 2X2 RIBBING * PRE-SHRUNK GARMENT DYED FOR 0-3% SHRINKAGE * MADE IN PORTUGAL * </span></div>
-
-    <section class="section">
-      <div class="section-head">
-        <h2>Drop 01</h2>
-        <p class="doc-label">Crewneck and tees</p>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <a href="product.html?id=void-tee"><div class="swatch"><img src="images/drop-tee.jpg" alt="Vintage black crewneck" /></div></a>
-          <div class="card-body">
-            <div><div class="tag">Crewneck · 480gsm</div><h3>Vintage black</h3></div>
-            <div class="price">$225</div>
-          </div>
-        </article>
-        <article class="card">
-          <a href="product.html?id=low-signal-crew"><div class="swatch"><img class="less-headroom" src="images/drop-crew.jpg" alt="Light gray tee" /></div></a>
-          <div class="card-body">
-            <div><div class="tag">Tee · 240gsm</div><h3>Light Gray</h3></div>
-            <div class="price">$120</div>
-          </div>
-        </article>
-        <article class="card">
-          <a href="product.html?id=shadowbanned-tee"><div class="swatch"><img class="less-headroom" src="images/drop-hoodie.jpg" alt="Black tee" /></div></a>
-          <div class="card-body">
-            <div><div class="tag">Tee · 240gsm</div><h3>Black</h3></div>
-            <div class="price">$120</div>
-          </div>
-        </article>
-      </div>
-    </section>
 
     <section class="split">
       <div>
@@ -105,12 +75,197 @@
       </div>
     </section>
 
+    <section id="shop" class="section">
+      <div class="section-head">
+        <h2><span class="redact">Shop</span></h2>
+        <p class="doc-label">Drop 01</p>
+      </div>
+      <p><span class="redact">One crewneck at $225. Tees at $120. Heavyweight cotton, made in Portugal.</span></p>
+      <label class="field shop-search"><span>Search</span><input type="search" data-shop-search placeholder="Search" aria-label="Search the drop" /></label>
+      <p class="muted" data-shop-empty hidden>No pieces match.</p>
+      <div class="grid">
+        <article class="card" data-product data-id="void-tee" data-name="Shadowbanned Crewneck Vintage Black" data-price="22500">
+          <a href="product.html?id=void-tee"><div class="swatch"><img src="images/tee.jpg?v=2" alt="Shadowbanned Crewneck Vintage Black" style="object-position:center 18%" /></div></a>
+          <div class="card-body" style="display:block">
+            <div class="tag">Crew · heavyweight · 480gsm</div>
+            <h3>SHADOWBANNED CREWNECK<br>Vintage Black</h3>
+            <p class="muted">480gsm cotton french terry. Oversized, boxy fit. Made in Portugal.</p>
+            <label class="tag">Size
+              <select>
+                <option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option>
+              </select>
+            </label>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+              <span class="price">$225</span>
+              <button class="btn" type="button" data-add>Add</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-product data-id="restricted-hood" data-name="Shadowbanned Tee Natural White" data-price="12000">
+          <a href="product.html?id=restricted-hood"><div class="swatch"><img src="images/hoodie.jpg?v=2" alt="Shadowbanned Tee Natural White" style="object-position:center 12%" /></div></a>
+          <div class="card-body" style="display:block">
+            <div class="tag">Tee · heavyweight · 240gsm</div>
+            <h3>SHADOWBANNED TEE<br>Natural White</h3>
+            <p class="muted">240gsm cotton jersey. Oversized, boxy fit. Made in Portugal.</p>
+            <label class="tag">Size
+              <select>
+                <option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option>
+              </select>
+            </label>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+              <span class="price">$120</span>
+              <button class="btn" type="button" data-add>Add</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-product data-id="shadowbanned-tee" data-name="Shadowbanned Tee Black" data-price="12000">
+          <a href="product.html?id=shadowbanned-tee"><div class="swatch"><img src="images/shadowbanned-tee.jpg?v=3" alt="Shadowbanned Tee Black" style="object-position:center 16%" /></div></a>
+          <div class="card-body" style="display:block">
+            <div class="tag">Tee · heavyweight · 240gsm</div>
+            <h3>SHADOWBANNED TEE<br>Black</h3>
+            <p class="muted">240gsm cotton jersey. Oversized, boxy fit. Made in Portugal.</p>
+            <label class="tag">Size
+              <select>
+                <option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option>
+              </select>
+            </label>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+              <span class="price">$120</span>
+              <button class="btn" type="button" data-add>Add</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-product data-id="low-signal-crew" data-name="Shadowbanned Tee Light Gray" data-price="12000">
+          <a href="product.html?id=low-signal-crew"><div class="swatch"><img src="images/low-signal.jpg?v=1" alt="Shadowbanned Tee Light Gray" style="object-position:center 14%" /></div></a>
+          <div class="card-body" style="display:block">
+            <div class="tag">Tee · heavyweight · 240gsm</div>
+            <h3>SHADOWBANNED TEE<br>Light Gray</h3>
+            <p class="muted">240gsm cotton jersey. Oversized, boxy fit. Made in Portugal.</p>
+            <label class="tag">Size
+              <select>
+                <option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option>
+              </select>
+            </label>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+              <span class="price">$120</span>
+              <button class="btn" type="button" data-add>Add</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-product data-id="bone-tee" data-name="Psyop Tee Natural White" data-price="12000">
+          <a href="product.html?id=bone-tee"><div class="swatch"><img src="images/bone-tee.jpg?v=1" alt="Psyop Tee Natural White" style="object-position:center 12%" /></div></a>
+          <div class="card-body" style="display:block">
+            <div class="tag">Tee · heavyweight · 240gsm</div>
+            <h3>PSYOP TEE<br>Natural White</h3>
+            <p class="muted">240gsm cotton jersey. Oversized, boxy fit. Made in Portugal.</p>
+            <label class="tag">Size
+              <select>
+                <option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option>
+              </select>
+            </label>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+              <span class="price">$120</span>
+              <button class="btn" type="button" data-add>Add</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-product data-id="night-stamp" data-name="Shadowbanned Tee White on White" data-price="12000">
+          <a href="product.html?id=night-stamp"><div class="swatch"><img src="images/night-stamp.jpg?v=2" alt="Shadowbanned Tee White on White" style="object-position:center 20%" /></div></a>
+          <div class="card-body" style="display:block">
+            <div class="tag">Tee · heavyweight · 240gsm</div>
+            <h3>SHADOWBANNED TEE<br>White on White</h3>
+            <p class="muted">240gsm cotton jersey. Oversized, boxy fit. Made in Portugal.</p>
+            <label class="tag">Size
+              <select>
+                <option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option>
+              </select>
+            </label>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+              <span class="price">$120</span>
+              <button class="btn" type="button" data-add>Add</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="lookbook">
+      <div class="section">
+        <div class="section-head">
+          <h2><span class="redact">Lookbook</span></h2>
+          <p class="doc-label">Drop 01</p>
+        </div>
+        <p><span class="redact">Photographs from Drop 01. Heavyweight cotton.</span></p>
+        <div class="look-grid">
+          <figure>
+            <img src="images/hero.jpg" alt="Vintage black crewneck, city street" />
+            <figcaption>Look 01 · Vintage black</figcaption>
+          </figure>
+          <figure>
+            <img src="images/shop-hero.jpg" alt="Two tees on a stair" />
+            <figcaption>Look 02</figcaption>
+          </figure>
+          <figure>
+            <img src="images/about-hero.jpg" alt="Grey tee, back view" />
+            <figcaption>Look 03</figcaption>
+          </figure>
+          <figure>
+            <img src="images/drop-tee.jpg" alt="Vintage black crewneck, back view" />
+            <figcaption>Crewneck · Vintage black</figcaption>
+          </figure>
+          <figure>
+            <img src="images/drop-crew.jpg" alt="Light gray tee" />
+            <figcaption>Tee · Light gray</figcaption>
+          </figure>
+          <figure>
+            <img src="images/drop-hoodie.jpg" alt="Black tee" />
+            <figcaption>Tee · Black</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="doc-block">
+        <p class="doc-label">Drop 01</p>
+        <h2><span class="redact">A clothing label.</span></h2>
+        <ol class="paras">
+          <li><span class="redact">Drop 01 is heavyweight cotton, cut oversized, in black, bone, and stamp red. The print is small.</span></li>
+          <li><span class="redact">New York, Los Angeles, and Miami.</span></li>
+          <li><span class="redact">Not print-on-demand. Not affiliated with any platform, creator, or the GmbH piece that used the same word.</span></li>
+        </ol>
+      </div>
+      <figure class="exhibit">
+        <p class="seal">Drop 01<br>SB-001</p>
+        <img class="about-crop" src="images/about-hero.jpg" alt="Person from behind in a grey Shadowbanned tee" />
+        <figcaption>Look 03</figcaption>
+      </figure>
+    </section>
+
+    <section id="contact" class="section">
+      <p class="doc-label">Drop 01</p>
+      <h2><span class="redact">Contact</span></h2>
+      <p><span class="redact">Name, email, and a note. This opens your mail app.</span></p>
+      <figure class="exhibit">
+        <img src="images/contact-hero.jpg?v=2" alt="Person on a phone, Brooklyn Bridge behind" />
+        <figcaption>Look 04</figcaption>
+      </figure>
+      <form class="form-file" data-contact>
+        <label class="field"><span>1. Name</span><input name="name" placeholder="Name" required /></label>
+        <label class="field"><span>2. Email</span><input name="email" type="email" placeholder="Email" required /></label>
+        <label class="field"><span>3. Message</span><textarea name="message" rows="6" placeholder="Message" required></textarea></label>
+        <button class="btn" type="submit">Send</button>
+      </form>
+      <p class="notice" style="margin-top:18px"><span class="redact">Sends to info@shadowbanned.com.</span></p>
+      <p class="muted" style="margin-top:14px">Stockist and wholesale inquiries use the same address.</p>
+    </section>
+
     <footer>
       <nav class="footer-links" aria-label="Footer">
-        <a href="shop.html">Shop</a>
-        <a href="lookbook.html">Lookbook</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
+        <a href="#shop">Shop</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
         <a href="size.html">Size guide</a>
         <a href="shipping.html">Shipping</a>
         <a href="care.html">Care</a>

@@ -29,6 +29,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+#campaign, #shop, #lookbook, #about, #contact { scroll-margin-top: 88px; }
 body {
   margin: 0;
   background: var(--desk);

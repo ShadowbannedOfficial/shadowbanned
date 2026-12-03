@@ -82,10 +82,37 @@ document.addEventListener("click", (event) => {
     toggle.closest(".nav")?.classList.toggle("open");
     return;
   }
+  if (event.target.closest(".nav-links a")) {
+    document.querySelector(".nav.open")?.classList.remove("open");
+  }
   if (!event.target.closest(".nav")) {
     document.querySelector(".nav.open")?.classList.remove("open");
   }
 });
+
+function watchSections() {
+  const links = [...document.querySelectorAll(".nav-links a[href^='#']")];
+  if (!links.length) return;
+  const setActive = (id) => {
+    links.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+    });
+  };
+  const sections = links
+    .map((link) => document.getElementById(link.getAttribute("href").slice(1)))
+    .filter(Boolean);
+  if (!sections.length) return;
+  const mark = () => {
+    const line = 140;
+    let current = "";
+    sections.forEach((section) => {
+      if (section.getBoundingClientRect().top <= line) current = section.id;
+    });
+    setActive(current);
+  };
+  mark();
+  window.addEventListener("scroll", mark, { passive: true });
+}
 
 const PRODUCTS = [
   {
@@ -220,6 +247,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".redact").forEach((el) => {
     if (!el.hasAttribute("tabindex")) el.tabIndex = 0;
   });
+  watchSections();
   updateCartCount();
   renderCart();
   const search = document.querySelector("[data-shop-search]");

@@ -28,19 +28,22 @@ Checkout is planned separately via Shopify Buy Button. It is not part of this pa
 
 ## Sitemap
 
+The storefront is one scroll. Product, bag, size, shipping, care, and legal stay separate, the way the reference shops keep a product page and a policy page off the homepage.
+
 | URL | Role |
 | --- | --- |
 | index.html | Gate |
-| home.html | Campaign and Drop 01 |
-| shop.html | The six pieces, with search across those names |
+| home.html | One scroll: campaign, shop, lookbook, about, contact |
+| home.html#shop | The six pieces, with search |
+| home.html#lookbook | Existing Drop 01 photographs |
+| home.html#about | What the label is, and the GmbH line |
+| home.html#contact | Mail form, plus stockist inquiries to the same address |
+| shop.html, lookbook.html, about.html, contact.html | Old addresses. Each sends the browser to the matching anchor |
 | product.html?id= | One piece: photo, enlarge, size, facts, related |
-| lookbook.html | Existing Drop 01 photographs |
-| about.html | What the label is, and the GmbH line |
-| contact.html | Mail form, plus stockist inquiries to the same address |
 | cart.html | Bag stored in the browser |
 | size.html | Fit, and a measurement table waiting on numbers |
 | shipping.html | Waiting on terms |
-| care.html | Cloth facts that are already known |
+| care.html | Crewneck cloth and wash. Tee wash still empty |
 | legal.html | Privacy and terms, waiting on text |
 
 ## Priority
