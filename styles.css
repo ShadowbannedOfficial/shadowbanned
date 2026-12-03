@@ -1,18 +1,30 @@
-/* Document face. Swap this one line when the typeface is chosen. */
+/* Body, nav, labels. */
+@font-face {
+  font-family: "TT2020 Style B";
+  src: url("fonts/TT2020StyleB-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   --font-doc: "Special Elite", "Courier New", Courier, monospace;
-  --desk: #0c0c0c;
-  --paper: #e6dcc6;
-  --paper-2: #ddd2b8;
-  --ink: #1b1914;
-  --muted: #4e483e;
-  --rule: rgba(27, 25, 20, 0.55);
-  --stamp: #9d2a22;
-  --bone: #f3ecdc;
+  --font-display: "TT2020 Style B", "Special Elite", Courier, monospace;
+  --desk: #070707;
+  --sheet: #141414;
+  --sheet-2: #1c1c1c;
+  --manila: #e6dcc6;
+  --ink: #f3efe6;
+  --muted: #9a958c;
+  --rule: rgba(243, 239, 230, 0.32);
+  --stamp: #c83b2a;
+  --bone: #f3efe6;
   --max: 1120px;
-  /* Middle band only. Tops and bottoms of capitals stay clear. Retune with the face. */
+  /* Special Elite. Middle band only; capital tops and bottoms stay clear. */
   --redact-start: 22%;
   --redact-end: 50%;
+  /* TT2020 Style B. Retuned separately from the body face. */
+  --redact-display-start: 22%;
+  --redact-display-end: 56%;
 }
 
 * { box-sizing: border-box; }
@@ -20,7 +32,8 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--desk);
-  color: var(--bone);
+  color: var(--ink);
+  color-scheme: dark;
   font-family: var(--font-doc);
   font-size: 18px;
   font-weight: 400;
@@ -32,8 +45,8 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: 80;
-  opacity: 0.14;
-  mix-blend-mode: multiply;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   background-size: 160px 160px;
 }
@@ -41,7 +54,8 @@ body:has(.gate)::before { display: none; }
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; display: block; }
 button, input, select, textarea { font-family: var(--font-doc); font-weight: 400; color: inherit; }
-h1, h2, h3, h4 { font-family: var(--font-doc); font-weight: 400; }
+h1, h2 { font-family: var(--font-display); font-weight: 400; }
+h3, h4 { font-family: var(--font-doc); font-weight: 400; }
 :focus-visible { outline: 2px solid var(--stamp); outline-offset: 2px; }
 
 .nav {
@@ -86,7 +100,7 @@ h1, h2, h3, h4 { font-family: var(--font-doc); font-weight: 400; }
 }
 .nav-links a:hover {
   color: #0a0a0a;
-  background-color: var(--paper);
+  background-color: var(--manila);
   background-image: linear-gradient(
     transparent var(--redact-start),
     #fff var(--redact-start),
@@ -100,7 +114,7 @@ h1, h2, h3, h4 { font-family: var(--font-doc); font-weight: 400; }
   background-color: transparent;
   background-image: none;
 }
-.nav-links a.active:hover { color: var(--paper); }
+.nav-links a.active:hover { color: var(--manila); }
 .menu-toggle { display: none; }
 .cart-pill {
   color: var(--bone);
@@ -113,10 +127,8 @@ h1, h2, h3, h4 { font-family: var(--font-doc); font-weight: 400; }
 
 .sheet {
   max-width: var(--max);
-  margin: 22px auto 28px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 90px),
-    var(--paper);
+  margin: 28px auto 28px;
+  background: var(--sheet);
   color: var(--ink);
   border: 1px solid #111;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
@@ -138,6 +150,14 @@ h1, h2, h3, h4 { font-family: var(--font-doc); font-weight: 400; }
   border-bottom: 0;
   border-top: 3px double var(--ink);
 }
+.file-banner:not(.file-banner-foot) span:nth-child(2) {
+  background: var(--manila);
+  color: #1a1814;
+  padding: 1px 8px 0;
+}
+.seal {
+  font-family: var(--font-display);
+}
 
 .seal {
   position: absolute;
@@ -149,7 +169,7 @@ h1, h2, h3, h4 { font-family: var(--font-doc); font-weight: 400; }
   outline: 1px solid var(--stamp);
   outline-offset: 3px;
   color: var(--stamp);
-  background: rgba(230, 220, 198, 0.88);
+  background: var(--manila);
   padding: 7px 10px 6px;
   text-align: center;
   text-transform: uppercase;
@@ -185,8 +205,9 @@ h1, h2, h3, h4 { font-family: var(--font-doc); font-weight: 400; }
   object-position: left center;
   margin: 0;
 }
+.kicker { font-family: var(--font-doc); }
+.doc-label { font-family: var(--font-display); }
 .kicker, .doc-label {
-  font-family: var(--font-doc);
   font-size: 13px;
   text-transform: uppercase;
   color: var(--stamp);
@@ -219,6 +240,14 @@ h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.3; }
   box-decoration-break: clone;
   padding: 0 0.02em;
 }
+h1 .redact, h2 .redact {
+  background-image: linear-gradient(
+    transparent var(--redact-display-start),
+    var(--ink) var(--redact-display-start),
+    var(--ink) var(--redact-display-end),
+    transparent var(--redact-display-end)
+  );
+}
 .memo-fields {
   display: grid;
   margin: 0;
@@ -246,7 +275,7 @@ ol.paras li { margin: 7px 0; padding-left: 0.25rem; }
   padding: 10px 14px;
   border: 1px solid var(--ink);
   background: var(--ink);
-  color: var(--paper);
+  color: #141414;
   text-transform: uppercase;
   font-size: 15px;
   cursor: pointer;
@@ -275,8 +304,8 @@ ol.paras li { margin: 7px 0; padding-left: 0.25rem; }
   gap: 10px;
   flex-wrap: wrap;
   padding: 8px 12px;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--manila);
+  color: #1a1814;
   border-top: 1px solid var(--rule);
   font-size: 13px;
   text-transform: uppercase;
@@ -286,7 +315,7 @@ ol.paras li { margin: 7px 0; padding-left: 0.25rem; }
   overflow: hidden;
   border-bottom: 1px solid var(--rule);
   border-top: 1px solid var(--rule);
-  background: var(--paper-2);
+  background: var(--sheet-2);
   padding: 10px 0;
   font-size: 13px;
   text-transform: uppercase;
@@ -313,7 +342,7 @@ ol.paras li { margin: 7px 0; padding-left: 0.25rem; }
 }
 .card {
   border: 1px solid var(--rule);
-  background: rgba(255, 255, 255, 0.18);
+  background: #101010;
   color: var(--ink);
 }
 .swatch {
@@ -393,6 +422,7 @@ input:focus, textarea:focus, select:focus { border-color: var(--stamp); }
 label.tag select { width: auto; margin-left: 8px; border-bottom: 1px solid var(--ink); padding: 4px 2px; }
 .notice {
   border: 1px dashed var(--rule);
+  border-left: 4px solid var(--manila);
   padding: 12px 14px;
   color: var(--muted);
   font-size: 16px;
@@ -403,7 +433,7 @@ label.tag select { width: auto; margin-left: 8px; border-bottom: 1px solid var(-
   right: 18px;
   z-index: 90;
   background: var(--ink);
-  color: var(--paper);
+  color: #141414;
   padding: 12px 14px;
   display: none;
   font-size: 15px;
@@ -425,10 +455,13 @@ label.tag select { width: auto; margin-left: 8px; border-bottom: 1px solid var(-
 }
 .exhibit img.about-crop { object-position: center 62%; }
 .exhibit figcaption, .caption {
-  padding: 8px 2px 0;
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 8px 2px;
   font-size: 13px;
   text-transform: uppercase;
-  color: var(--muted);
+  background: var(--manila);
+  color: #1a1814;
 }
 
 .shop-hero { border-bottom: 1px solid var(--rule); }
