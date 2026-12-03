@@ -47,7 +47,7 @@ Checkout is planned separately via Shopify Buy Button. It is not part of this pa
 
 **Must-have, done in this pass.** Plain nav and a footer that links the set. Product pages from the pieces already for sale. Lookbook from photographs already shot. Size guide that states the fit and leaves measurements blank. Shipping page that does not invent a policy. Care page limited to the crewneck spec and the tee weight. Legal page with empty privacy and terms. Shop search over the six names. Titles and meta descriptions. Related pieces. Enlarge on the one product photo.
 
-**Should-have, blocked on Brian.** Garment measurements. Wash and dry instructions. Shipping cost, regions, and time. Return window. Privacy and terms text. Origin, mill, and where it is printed. More than one photograph per piece.
+**Should-have, blocked on Brian.** Garment measurements (not published for these pieces). Wash instructions for the 240gsm tee. Crewneck wash is filled. Shipping cost, regions, and time. Return window. Privacy and terms text. Origin story. More than one photograph per piece.
 
 **Later.** Account. Newsletter (no list is connected, so none was faked). A stockist list (none was invented; inquiries go to info@shadowbanned.com). A second collection. Press. Language switcher.
 

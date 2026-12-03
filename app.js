@@ -96,15 +96,16 @@ const PRODUCTS = [
     image: "images/tee.jpg?v=2",
     position: "center 18%",
     tag: "Crew · heavyweight · 480gsm",
-    summary: "480gsm cotton french terry. Oversized, boxy fit. Made in Portugal.",
+    summary: "480gsm cotton french terry, diagonal loopback. Oversized. Made in Portugal.",
+    care: "Machine wash at 30°C with similar colors. Iron no hotter than 110°C. Do not tumble dry. Do not dry clean.",
     details: [
-      "100% cotton, 480gsm french terry",
-      "Diagonal loopback",
-      "Oversized, boxy fit",
-      "Double needle stitched shoulders, waist, and cuffs",
-      "Ultra heavyweight 2x2 ribbing",
-      "Pre-shrunk, garment dyed, 0–3% shrinkage",
-      "Branded hardware",
+      "Body: 100% cotton",
+      "480gsm french terry, diagonal loopback",
+      "Oversized",
+      "Hem and cuffs in heavyweight 2x2 rib",
+      "Shoulders, waist, and cuffs double-needle stitched",
+      "Garment dyed and pre-shrunk, about 0–3% shrinkage",
+      "Vintage black can vary slightly from piece to piece",
       "Made in Portugal"
     ]
   },
@@ -185,7 +186,8 @@ function renderProduct(root) {
         <ul class="detail-list">
           ${item.details.map((line) => `<li>${line}</li>`).join("")}
         </ul>
-        <p class="placeholder-note">Garment measurements have not been supplied.</p>
+        ${item.care ? `<p>${item.care}</p>` : `<p class="placeholder-note">Wash instructions for this tee have not been published.</p>`}
+        <p class="placeholder-note">Garment measurements have not been published.</p>
         <div data-product data-id="${item.id}" data-name="${item.name} ${item.color}" data-price="${item.price}" data-image="${item.image}" style="margin-top:16px">
           <label class="tag">Size
             <select>
