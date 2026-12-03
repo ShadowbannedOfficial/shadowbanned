@@ -4,8 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Record — SHADOWBANNED</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
   <header class="nav">
@@ -19,30 +21,50 @@
     </nav>
     <a class="cart-pill" href="cart.html" data-cart-count>Hold 0</a>
   </header>
-  <section class="shop-hero about-page-hero">
-    <img class="about-crop" src="images/about-hero.jpg" alt="Shadowbanned" />
-    <div class="shop-hero-copy">
-      <div class="kicker">SB-001 · Drop 01 · Restricted</div>
-      <div>
-        <h1><span class="redact">File on the unpromoted.</span></h1>
-        <p class="lede"><span class="redact">Origin: a refusal. No neon marks. No scarcity clocks. No caption in place of the garment.</span></p>
-      </div>
+  <main class="sheet">
+    <div class="file-banner">
+      <span>Approved for release</span>
+      <span>SB-RDP01-00001</span>
+      <span>Restricted</span>
     </div>
-  </section>
-  <section class="section">
-    <div class="split">
-      <div>
-        <h3><span class="redact">On file</span></h3>
-        <p class="muted"><span class="redact">A small label. Issued by drop. Palette: black, bone, one stamp red. Cut oversized. Print quiet. Stations: New York, Los Angeles, Miami.</span></p>
+    <section class="doc-block">
+      <p class="doc-label">Memorandum</p>
+      <dl class="memo-fields">
+        <div><dt>To</dt><dd>Record</dd></div>
+        <div><dt>From</dt><dd>SB-001</dd></div>
+        <div><dt>Date</dt><dd>Drop 01</dd></div>
+        <div><dt>File</dt><dd>SB-RDP01-00001</dd></div>
+      </dl>
+      <h1><span class="redact">File on the unpromoted.</span></h1>
+      <ol class="paras">
+        <li><span class="redact">Origin: a refusal. No neon marks. No scarcity clocks. No caption in place of the garment.</span></li>
+      </ol>
+    </section>
+    <figure class="exhibit">
+      <p class="seal">Restricted<br>SB-001</p>
+      <img class="about-crop" src="images/about-hero.jpg" alt="Shadowbanned" />
+      <figcaption>Exhibit C · Record</figcaption>
+    </figure>
+    <section class="section">
+      <div class="split">
+        <div>
+          <h3><span class="redact">2. On file</span></h3>
+          <p class="muted"><span class="redact">A small label. Issued by drop. Palette: black, bone, one stamp red. Cut oversized. Print quiet. Stations: New York, Los Angeles, Miami.</span></p>
+        </div>
+        <div>
+          <h3><span class="redact">3. Excluded</span></h3>
+          <p class="muted"><span class="redact">Not print-on-demand. Not a meme page. No affiliation with any platform, creator, or the GmbH piece that used the same word.</span></p>
+        </div>
       </div>
-      <div>
-        <h3><span class="redact">Excluded</span></h3>
-        <p class="muted"><span class="redact">Not print-on-demand. Not a meme page. No affiliation with any platform, creator, or the GmbH piece that used the same word.</span></p>
-      </div>
+      <p class="notice" style="margin-top:22px"><span class="redact">4. Origin narrative, fabric mill, and print site are not on file. This entry is a scaffold. It is not a brand determination.</span></p>
+    </section>
+    <footer><div>Ref @shadowbannedofficial</div><div>To info@shadowbannedofficial.com</div></footer>
+    <div class="file-banner file-banner-foot">
+      <span>SB-RDP01-00001</span>
+      <span>Page 03</span>
+      <span>Approved for release</span>
     </div>
-    <p class="notice" style="margin-top:28px"><span class="redact">Origin narrative, fabric mill, and print site are not on file. This entry is a scaffold. It is not a brand determination.</span></p>
-  </section>
-  <footer><div>Ref @shadowbannedofficial</div><div>To info@shadowbannedofficial.com</div></footer>
+  </main>
   <script src="app.js"></script>
 </body>
 </html>

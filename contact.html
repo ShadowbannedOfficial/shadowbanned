@@ -4,8 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Comms — SHADOWBANNED</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
   <header class="nav">
@@ -19,26 +21,46 @@
     </nav>
     <a class="cart-pill" href="cart.html" data-cart-count>Hold 0</a>
   </header>
-  <section class="shop-hero">
-    <img src="images/contact-hero.jpg?v=2" alt="Shadowbanned" />
-    <div class="shop-hero-copy">
-      <div class="kicker">SB-001 · Drop 01 · Restricted</div>
-      <div>
-        <h1><span class="redact">Open a channel.</span></h1>
-        <p class="lede"><span class="redact">Name, email, requirement. Opens in the local mail client.</span></p>
-      </div>
+  <main class="sheet">
+    <div class="file-banner">
+      <span>Approved for release</span>
+      <span>SB-RDP01-00001</span>
+      <span>Restricted</span>
     </div>
-  </section>
-  <section class="section">
-    <form data-contact>
-      <input name="name" placeholder="NAME" required />
-      <input name="email" type="email" placeholder="EMAIL" required />
-      <textarea name="message" rows="6" placeholder="REQUIREMENT" required></textarea>
-      <button class="btn" type="submit">Transmit</button>
-    </form>
-    <p class="notice" style="margin-top:18px"><span class="redact">Transmit routes this message to info@shadowbanned.com.</span></p>
-  </section>
-  <footer><div>Ref @shadowbannedofficial</div><div>To info@shadowbannedofficial.com</div></footer>
+    <section class="doc-block">
+      <p class="doc-label">Memorandum</p>
+      <dl class="memo-fields">
+        <div><dt>To</dt><dd>Comms</dd></div>
+        <div><dt>From</dt><dd>SB-001</dd></div>
+        <div><dt>Date</dt><dd>Drop 01</dd></div>
+        <div><dt>File</dt><dd>SB-RDP01-00001</dd></div>
+      </dl>
+      <h1><span class="redact">Open a channel.</span></h1>
+      <ol class="paras">
+        <li><span class="redact">Name, email, requirement. Opens in the local mail client.</span></li>
+      </ol>
+    </section>
+    <figure class="exhibit">
+      <p class="seal">Restricted<br>SB-001</p>
+      <img src="images/contact-hero.jpg?v=2" alt="Shadowbanned" />
+      <figcaption>Exhibit D · Comms</figcaption>
+    </figure>
+    <section class="section">
+      <form class="form-file" data-contact>
+        <label class="field"><span>1. Name</span><input name="name" placeholder="NAME" required /></label>
+        <label class="field"><span>2. Email</span><input name="email" type="email" placeholder="EMAIL" required /></label>
+        <label class="field"><span>3. Requirement</span><textarea name="message" rows="6" placeholder="REQUIREMENT" required></textarea></label>
+        <button class="btn" type="submit">Transmit</button>
+      </form>
+      <p class="notice" style="margin-top:18px"><span class="redact">Transmit routes this message to info@shadowbanned.com.</span></p>
+    </section>
+    <footer><div>Ref @shadowbannedofficial</div><div>To info@shadowbannedofficial.com</div></footer>
+    <div class="file-banner file-banner-foot">
+      <span>SB-RDP01-00001</span>
+      <span>Page 04</span>
+      <span>Approved for release</span>
+    </div>
+  </main>
   <script src="app.js"></script>
 </body>
 </html>

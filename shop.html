@@ -4,8 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Supply — SHADOWBANNED</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
   <header class="nav">
@@ -20,18 +22,32 @@
     <a class="cart-pill" href="cart.html" data-cart-count>Hold 0</a>
   </header>
 
-  <section class="shop-hero">
-    <img src="images/shop-hero.jpg" alt="Shadowbanned on the stairs" />
-    <div class="shop-hero-copy">
-      <div class="kicker">SB-001 · Drop 01 · Restricted</div>
-      <div>
-        <h1><span class="redact">Supply</span></h1>
-        <p class="lede"><span class="redact">One color story. Marks small enough to miss on a scroll.</span></p>
-      </div>
+  <main class="sheet">
+    <div class="file-banner">
+      <span>Approved for release</span>
+      <span>SB-RDP01-00001</span>
+      <span>Restricted</span>
     </div>
-  </section>
+    <section class="doc-block">
+      <p class="doc-label">Memorandum</p>
+      <dl class="memo-fields">
+        <div><dt>To</dt><dd>Supply</dd></div>
+        <div><dt>From</dt><dd>SB-001</dd></div>
+        <div><dt>Date</dt><dd>Drop 01</dd></div>
+        <div><dt>File</dt><dd>SB-RDP01-00001</dd></div>
+      </dl>
+      <h1><span class="redact">Supply</span></h1>
+      <ol class="paras">
+        <li><span class="redact">One color story. Marks small enough to miss on a scroll.</span></li>
+      </ol>
+    </section>
+    <figure class="exhibit">
+      <p class="seal">Restricted<br>SB-001</p>
+      <img src="images/shop-hero.jpg" alt="Shadowbanned on the stairs" />
+      <figcaption>Exhibit B · Supply</figcaption>
+    </figure>
 
-  <section class="section">
+    <section class="section">
     <div class="grid">
       <article class="card" data-product data-id="void-tee" data-name="Shadowbanned Crewneck Vintage Black" data-price="20000">
         <div class="swatch"><img src="images/tee.jpg?v=2" alt="Shadowbanned Crewneck Vintage Black" style="object-position:center 18%" /></div>
@@ -137,10 +153,16 @@
       </article>
     </div>
   </section>
-  <footer>
-    <div>Ref @shadowbannedofficial</div>
-    <div>To info@shadowbannedofficial.com</div>
-  </footer>
+    <footer>
+      <div>Ref @shadowbannedofficial</div>
+      <div>To info@shadowbannedofficial.com</div>
+    </footer>
+    <div class="file-banner file-banner-foot">
+      <span>SB-RDP01-00001</span>
+      <span>Page 02</span>
+      <span>Approved for release</span>
+    </div>
+  </main>
   <div class="toast"></div>
   <script src="app.js"></script>
 </body>

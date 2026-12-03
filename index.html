@@ -5,10 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SHADOWBANNED — access</title>
   <meta name="description" content="SHADOWBANNED. File SB-001. Access controlled." />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=10" />
   <style>
     * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; background: #000; }
+    html, body { margin: 0; height: 100%; background: #000; color: #fff; font-family: var(--font-doc); }
     .gate {
       position: fixed;
       inset: 0;
@@ -48,19 +51,37 @@
       background: transparent;
       border: none;
       padding: 16px 36px;
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-family: var(--font-doc);
       font-size: 13px;
       letter-spacing: 0.28em;
       text-transform: uppercase;
       text-decoration: none;
     }
+    .gate-banner {
+      position: absolute;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      color: #f3ecdc;
+      font-family: var(--font-doc);
+      font-size: 13px;
+      text-transform: uppercase;
+      background: rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+    .gate-banner-top { top: 0; }
+    .gate-banner-bottom { bottom: 0; }
     .enter::after {
       content: "";
       position: absolute;
       left: 22%;
       right: 9%;
-      top: 47%;
-      height: 5px;
+      top: 44%;
+      height: 0.14em;
       background: #fff;
       pointer-events: none;
     }
@@ -78,7 +99,9 @@
   <section class="gate">
     <video id="gate-video" autoplay muted loop playsinline></video>
     <canvas class="rain" id="rain"></canvas>
+    <div class="gate-banner gate-banner-top"><span>Approved for release</span><span>SB-RDP01-00001</span><span>Restricted</span></div>
     <a class="enter" href="home.html">Access</a>
+    <div class="gate-banner gate-banner-bottom"><span>SB-RDP01-00001</span><span>Page 00</span><span>Approved for release</span></div>
   </section>
   <script>
     const gate = document.getElementById("gate-video");
@@ -109,7 +132,8 @@
 
     function draw() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.font = fontSize + "px 'IBM Plex Mono', monospace";
+      const face = getComputedStyle(document.documentElement).getPropertyValue("--font-doc").trim() || '"Special Elite", monospace';
+      ctx.font = fontSize + "px " + face;
       ctx.textBaseline = "top";
       const gap = fontSize / 8;
       for (let i = 0; i < columns.length; i++) {
