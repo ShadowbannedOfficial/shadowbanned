@@ -11,7 +11,7 @@ function writeCart(items) {
 function updateCartCount() {
   const n = readCart().reduce((sum, item) => sum + item.qty, 0);
   document.querySelectorAll("[data-cart-count]").forEach((el) => {
-    el.textContent = `Hold ${n}`;
+    el.textContent = `Bag ${n}`;
   });
 }
 function addItem(product) {
@@ -22,7 +22,7 @@ function addItem(product) {
   writeCart(items);
   const toast = document.querySelector(".toast");
   if (toast) {
-    toast.textContent = `${product.name} / ${product.size} logged`;
+    toast.textContent = `${product.name} / ${product.size} added`;
     toast.style.display = "block";
     setTimeout(() => { toast.style.display = "none"; }, 1800);
   }
@@ -40,7 +40,7 @@ document.addEventListener("click", (event) => {
     id: card.dataset.id,
     name: card.dataset.name,
     price: Number(card.dataset.price),
-    image: card.querySelector("img")?.getAttribute("src") || "",
+    image: card.dataset.image || card.querySelector("img")?.getAttribute("src") || "",
     size
   });
 });
@@ -50,7 +50,7 @@ function renderCart() {
   if (!root) return;
   const items = readCart();
   if (!items.length) {
-    root.innerHTML = `<p class="muted">Hold empty. No item on file.</p>`;
+    root.innerHTML = `<p class="muted">Your bag is empty.</p>`;
     return;
   }
   const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);
@@ -60,14 +60,14 @@ function renderCart() {
         <img class="bag-thumb" src="${item.image || ""}" alt="${item.name}" />
         <div class="bag-copy">
           <strong>${item.name}</strong>
-          <div class="tag">Size ${item.size} · Qty ${item.qty} · logged</div>
+          <div class="tag">Size ${item.size} · Qty ${item.qty}</div>
         </div>
         <div class="bag-price">${money(item.price * item.qty)}</div>
       </div>
     `).join("")}
-    <div class="card-body"><strong>Total on file</strong><strong>${money(total)}</strong></div>
-    <p class="notice">Checkout: not connected. This hold demonstrates the flow. No payment rail is assigned. When one is assigned, replace this hold with Shopify, Square, or Stripe.</p>
-    <button class="btn" id="clear-cart" type="button">Clear hold</button>
+    <div class="card-body"><strong>Total</strong><strong>${money(total)}</strong></div>
+    <p class="notice">Checkout is not connected. This bag stays in this browser.</p>
+    <button class="btn" id="clear-cart" type="button">Clear bag</button>
   `;
   document.getElementById("clear-cart")?.addEventListener("click", () => {
     writeCart([]);
@@ -87,15 +87,170 @@ document.addEventListener("click", (event) => {
   }
 });
 
+const PRODUCTS = [
+  {
+    id: "void-tee",
+    name: "Shadowbanned Crewneck",
+    color: "Vintage Black",
+    price: 22500,
+    image: "images/tee.jpg?v=2",
+    position: "center 18%",
+    tag: "Crew · heavyweight · 480gsm",
+    summary: "480gsm cotton french terry. Oversized, boxy fit. Made in Portugal.",
+    details: [
+      "100% cotton, 480gsm french terry",
+      "Diagonal loopback",
+      "Oversized, boxy fit",
+      "Double needle stitched shoulders, waist, and cuffs",
+      "Ultra heavyweight 2x2 ribbing",
+      "Pre-shrunk, garment dyed, 0–3% shrinkage",
+      "Branded hardware",
+      "Made in Portugal"
+    ]
+  },
+  {
+    id: "restricted-hood",
+    name: "Shadowbanned Tee",
+    color: "Natural White",
+    price: 12000,
+    image: "images/hoodie.jpg?v=2",
+    position: "center 12%",
+    tag: "Tee · heavyweight · 240gsm",
+    summary: "240gsm cotton jersey. Oversized, boxy fit. Made in Portugal.",
+    details: ["100% cotton, 240gsm", "Heavyweight", "Oversized, boxy fit", "Branded hardware", "Made in Portugal"]
+  },
+  {
+    id: "shadowbanned-tee",
+    name: "Shadowbanned Tee",
+    color: "Black",
+    price: 12000,
+    image: "images/shadowbanned-tee.jpg?v=3",
+    position: "center 16%",
+    tag: "Tee · heavyweight · 240gsm",
+    summary: "240gsm cotton jersey. Oversized, boxy fit. Made in Portugal.",
+    details: ["100% cotton, 240gsm", "Heavyweight", "Oversized, boxy fit", "Branded hardware", "Made in Portugal"]
+  },
+  {
+    id: "low-signal-crew",
+    name: "Shadowbanned Tee",
+    color: "Light Gray",
+    price: 12000,
+    image: "images/low-signal.jpg?v=1",
+    position: "center 14%",
+    tag: "Tee · heavyweight · 240gsm",
+    summary: "240gsm cotton jersey. Oversized, boxy fit. Made in Portugal.",
+    details: ["100% cotton, 240gsm", "Heavyweight", "Oversized, boxy fit", "Branded hardware", "Made in Portugal"]
+  },
+  {
+    id: "bone-tee",
+    name: "Psyop Tee",
+    color: "Natural White",
+    price: 12000,
+    image: "images/bone-tee.jpg?v=1",
+    position: "center 12%",
+    tag: "Tee · heavyweight · 240gsm",
+    summary: "240gsm cotton jersey. Oversized, boxy fit. Made in Portugal.",
+    details: ["100% cotton, 240gsm", "Heavyweight", "Oversized, boxy fit", "Branded hardware", "Made in Portugal"]
+  },
+  {
+    id: "night-stamp",
+    name: "Shadowbanned Tee",
+    color: "White on White",
+    price: 12000,
+    image: "images/night-stamp.jpg?v=2",
+    position: "center 20%",
+    tag: "Tee · heavyweight · 240gsm",
+    summary: "240gsm cotton jersey. Oversized, boxy fit. Made in Portugal.",
+    details: ["100% cotton, 240gsm", "Heavyweight", "Oversized, boxy fit", "Branded hardware", "Made in Portugal"]
+  }
+];
+
+function renderProduct(root) {
+  const id = new URLSearchParams(location.search).get("id");
+  const item = PRODUCTS.find((p) => p.id === id) || PRODUCTS[0];
+  const related = PRODUCTS.filter((p) => p.id !== item.id).slice(0, 3);
+  document.title = `${item.name} — ${item.color} — Shadowbanned`;
+  root.innerHTML = `
+    <div class="product">
+      <div class="product-photo">
+        <img src="${item.image}" alt="${item.name} ${item.color}" style="object-position:${item.position}" />
+        <button class="btn" type="button" data-enlarge style="margin-top:12px">Enlarge</button>
+      </div>
+      <div>
+        <p class="doc-label">Drop 01</p>
+        <h1><span class="redact">${item.name}</span></h1>
+        <p class="muted">${item.color}</p>
+        <p class="price">${money(item.price)}</p>
+        <p><span class="redact">${item.summary}</span></p>
+        <ul class="detail-list">
+          ${item.details.map((line) => `<li>${line}</li>`).join("")}
+        </ul>
+        <p class="placeholder-note">Garment measurements have not been supplied.</p>
+        <div data-product data-id="${item.id}" data-name="${item.name} ${item.color}" data-price="${item.price}" data-image="${item.image}" style="margin-top:16px">
+          <label class="tag">Size
+            <select>
+              <option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option>
+            </select>
+          </label>
+          <div style="margin-top:14px"><button class="btn" type="button" data-add>Add</button></div>
+        </div>
+      </div>
+    </div>
+    <section class="section">
+      <div class="section-head"><h2>More in Drop 01</h2></div>
+      <div class="grid">
+        ${related.map((p) => `
+          <article class="card">
+            <a href="product.html?id=${p.id}"><div class="swatch"><img src="${p.image}" alt="${p.name} ${p.color}" style="object-position:${p.position}" /></div></a>
+            <div class="card-body">
+              <div><div class="tag">${p.tag}</div><h3>${p.color}</h3></div>
+              <div class="price">${money(p.price)}</div>
+            </div>
+          </article>
+        `).join("")}
+      </div>
+    </section>
+  `;
+  document.querySelectorAll(".redact").forEach((el) => { el.tabIndex = 0; });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".redact").forEach((el) => {
+    if (!el.hasAttribute("tabindex")) el.tabIndex = 0;
+  });
   updateCartCount();
   renderCart();
+  const search = document.querySelector("[data-shop-search]");
+  if (search) {
+    const cards = [...document.querySelectorAll("[data-product]")];
+    const empty = document.querySelector("[data-shop-empty]");
+    const apply = () => {
+      const q = search.value.trim().toLowerCase();
+      let shown = 0;
+      cards.forEach((card) => {
+        const hay = `${card.dataset.name} ${card.innerText}`.toLowerCase();
+        const on = !q || hay.includes(q);
+        card.hidden = !on;
+        if (on) shown += 1;
+      });
+      if (empty) empty.hidden = shown !== 0;
+    };
+    search.addEventListener("input", apply);
+  }
+  const page = document.querySelector("[data-product-page]");
+  if (page) renderProduct(page);
+  document.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-enlarge]");
+    if (!btn) return;
+    btn.closest(".product-photo")?.classList.toggle("is-open");
+    btn.textContent = btn.closest(".product-photo")?.classList.contains("is-open") ? "Close" : "Enlarge";
+  });
   const form = document.querySelector("[data-contact]");
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
     const data = new FormData(form);
-    const subject = encodeURIComponent("SB-001 inquiry");
-    const body = encodeURIComponent(`NAME: ${data.get("name")}\nEMAIL: ${data.get("email")}\n\nREQUIREMENT:\n${data.get("message")}`);
+    const subject = encodeURIComponent("Shadowbanned");
+    const body = encodeURIComponent(`Name: ${data.get("name")}\nEmail: ${data.get("email")}\n\n${data.get("message")}`);
     window.location.href = `mailto:info@shadowbanned.com?subject=${subject}&body=${body}`;
   });
 });

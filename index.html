@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
   <style>
     * { box-sizing: border-box; }
     html, body { margin: 0; height: 100%; background: #000; color: #fff; font-family: var(--font-doc); }
@@ -84,10 +84,14 @@
       height: 0.14em;
       background: #fff;
       pointer-events: none;
+      transition: opacity 160ms ease;
     }
-    .enter:hover {
-      color: #000;
+    .enter:hover,
+    .enter:focus-visible {
+      color: #fff;
     }
+    .enter:hover::after,
+    .enter:focus-visible::after { opacity: 0; }
     @media (max-width: 860px) {
       .gate { height: 100dvh; }
       .gate video { object-fit: cover; object-position: center center; }
@@ -99,9 +103,9 @@
   <section class="gate">
     <video id="gate-video" autoplay muted loop playsinline></video>
     <canvas class="rain" id="rain"></canvas>
-    <div class="gate-banner gate-banner-top"><span>Approved for release</span><span>SB-RDP01-00001</span><span>Restricted</span></div>
-    <a class="enter" href="home.html">Access</a>
-    <div class="gate-banner gate-banner-bottom"><span>SB-RDP01-00001</span><span>Page 00</span><span>Approved for release</span></div>
+    <div class="gate-banner gate-banner-top"><span>Shadowbanned</span><span>SB-RDP01-00001</span><span>Drop 01</span></div>
+    <a class="enter" href="home.html">Enter</a>
+    <div class="gate-banner gate-banner-bottom"><span>SB-RDP01-00001</span><span>Page 00</span><span>Drop 01</span></div>
   </section>
   <script>
     const gate = document.getElementById("gate-video");
