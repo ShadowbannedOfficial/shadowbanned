@@ -3,28 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Bag — SHADOWBANNED</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <title>Bag — Shadowbanned</title>
+  <meta name="description" content="Your Shadowbanned bag. Checkout is not connected." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
   <header class="nav">
     <a class="logo" href="index.html"><img src="logo.png" alt="Shadowbanned" /></a>
     <button class="menu-toggle" type="button" aria-label="Menu">Menu</button>
     <nav class="nav-links">
-      <a href="home.html">Home</a>
-      <a href="shop.html">Shop</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+      <a href="home.html#shop">Shop</a>
+      <a href="home.html#lookbook">Lookbook</a>
+      <a href="home.html#about">About</a>
+      <a href="home.html#contact">Contact</a>
     </nav>
     <a class="cart-pill active" href="cart.html" data-cart-count>Bag 0</a>
   </header>
-  <section class="section">
-    <div class="kicker">Drop 01 · Restricted visibility</div>
-    <h2>Bag</h2>
-    <div data-cart></div>
-  </section>
-  <footer><div>@shadowbannedofficial</div><div>info@shadowbannedofficial.com</div></footer>
+  <main class="sheet">
+    <div class="file-banner">
+      <span>Shadowbanned</span>
+      <span>SB-RDP01-00001</span>
+      <span>Drop 01</span>
+    </div>
+    <section class="section">
+      <p class="doc-label">Drop 01</p>
+      <dl class="memo-fields">
+        <div><dt>Place</dt><dd>New York / Los Angeles / Miami</dd></div>
+        <div><dt>Label</dt><dd>Shadowbanned</dd></div>
+        <div><dt>Drop</dt><dd>Drop 01</dd></div>
+        <div><dt>Ref</dt><dd>SB-RDP01-00001</dd></div>
+      </dl>
+      <h2>Bag</h2>
+      <div data-cart></div>
+    </section>
+    <footer>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="home.html#shop">Shop</a>
+        <a href="home.html#lookbook">Lookbook</a>
+        <a href="home.html#about">About</a>
+        <a href="home.html#contact">Contact</a>
+        <a href="size.html">Size guide</a>
+        <a href="shipping.html">Shipping</a>
+        <a href="care.html">Care</a>
+        <a href="legal.html">Legal</a>
+      </nav>
+      <div>@shadowbannedofficial</div>
+      <div>info@shadowbannedofficial.com</div>
+    </footer>
+    <div class="file-banner file-banner-foot">
+      <span>SB-RDP01-00001</span>
+      <span>Page 06</span>
+      <span>Drop 01</span>
+    </div>
+  </main>
   <script src="app.js"></script>
 </body>
 </html>
