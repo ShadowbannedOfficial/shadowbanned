@@ -72,7 +72,7 @@
 
   function costSheet() {
     var items = [quote.tees[0], quote.tees[1], quote.crewneck];
-    var head = ["Piece", "Units", "Bulk", "Sample", "Landed", "Early gallery", "Margin"];
+    var head = ["Piece", "Units", "Bulk", "Sample", "Landed", "Retail", "Margin", "Wholesale", "Wh. margin"];
     var body = items.map(function (item) {
       var cells = [
         item.name,
@@ -80,8 +80,10 @@
         eur(item.bulkEur),
         eur(item.sampleEur),
         usd(item.landedUsd),
-        usd(item.earlyGalleryUsd),
-        pct(item.marginPct)
+        usd(item.retailUsd),
+        pct(item.retailMarginPct),
+        usd(item.wholesaleUsd),
+        pct(item.wholesaleMarginPct)
       ];
       return "<tr>" + cells.map(function (cell, index) {
         if (index === 0) return "<th scope=\"row\">" + esc(cell) + "</th>";
@@ -196,14 +198,16 @@
         '<p class="note">U.S. import duty and the museum labels are not included.</p>' +
         '<p class="note">Packaging (custom product bags, hang tags) is pending and may change unit cost.</p>' +
         '<p class="note">Landed unit cost spreads development, shipping, and the implied sample charges across ' +
-        runUnits + " pieces — before duty and labels. Margins use early gallery prices.</p>" +
+        runUnits + " pieces — before duty and labels. Retail margins use the new retail prices. Wholesale is half of those prices.</p>" +
         "</div></div>" +
         costSheet() +
         '<ul class="sheet-compact">' + [quote.tees[0], quote.tees[1], quote.crewneck].map(function (item) {
           return "<li><strong>" + esc(item.name) + "</strong><span>" + item.units +
             " · bulk " + esc(eur(item.bulkEur)) + " · sample " + esc(eur(item.sampleEur)) +
-            "</span><span>Landed " + esc(usd(item.landedUsd)) + " · early gallery " +
-            esc(usd(item.earlyGalleryUsd)) + " · " + esc(pct(item.marginPct)) + "</span></li>";
+            "</span><span>Landed " + esc(usd(item.landedUsd)) + " · retail " +
+            esc(usd(item.retailUsd)) + " · " + esc(pct(item.retailMarginPct)) +
+            "</span><span>Wholesale " + esc(usd(item.wholesaleUsd)) + " · " +
+            esc(pct(item.wholesaleMarginPct)) + "</span></li>";
         }).join("") + "</ul>" +
         '<p class="extras"><span>Development ' + esc(eur(quote.developmentEur)) + "</span>" +
         "<span>" + esc(quote.shippingLabel) + " " + esc(eur(quote.shippingEur)) + "</span>" +
@@ -241,14 +245,19 @@
         ", and " + through.crewUnits + " crewnecks at " + esc(usd(through.crewPriceUsd)) +
         ", is " + esc(usd(through.revenueUsd)) + " if the run sells through.</p>" +
         "<p>Against the quoted product cost of " + esc(usd(through.productCostUsd)) +
-        ", that is " + esc(usd(through.grossUsd)) + " gross, a " + esc(pct(through.marginPct)) +
-        " margin. " + esc(through.before) + "</p>" +
-        "<p>" + esc(through.pricesChange) + "</p>" +
+        ", that is " + esc(usd(through.grossUsd)) + " gross, a margin of " + esc(pct(through.marginPct)) +
+        ". " + esc(through.before) + "</p>" +
         '<div class="tbd-block"><p class="kicker">' + esc(data.copy.newRetailLabel) + "</p>" +
-        field(data.placeholders.newRetailPrices) + "</div>" +
-        "<p>At an illustrative wholesale of half those prices, the same " +
-        (through.teeUnits + through.crewUnits) + " pieces would bring in " +
-        esc(usd(through.illustrativeWholesaleUsd)) + ". " + esc(through.wholesaleNote) + "</p>" +
+        "<p>Tee " + esc(usd(quote.tees[0].retailUsd)) + ", both colorways. Crewneck " +
+        esc(usd(quote.crewneck.retailUsd)) + ".</p></div>" +
+        "<p>At an illustrative wholesale of half those prices, " +
+        esc(usd(quote.tees[0].wholesaleUsd)) + " a tee and " + esc(usd(quote.crewneck.wholesaleUsd)) +
+        " a crewneck, the same " + (through.teeUnits + through.crewUnits) +
+        " pieces would bring in " + esc(usd(through.illustrativeWholesaleUsd)) +
+        ". Wholesale margins on landed cost are " + esc(pct(quote.tees[0].wholesaleMarginPct)) +
+        " (tee, Black), " + esc(pct(quote.tees[1].wholesaleMarginPct)) +
+        " (tee, Vintage Black), and " + esc(pct(quote.crewneck.wholesaleMarginPct)) +
+        " (crewneck). " + esc(through.wholesaleNote) + "</p>" +
         '<p class="kicker">' + esc(through.notAForecast) + "</p></div></section>"
     },
     {

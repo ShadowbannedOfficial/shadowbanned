@@ -380,11 +380,12 @@ h2 {
 }
 .sheet th, .sheet td {
   text-align: right;
-  padding: 8px 12px;
+  padding: 8px 6px;
   border-top: 1px solid var(--line);
   font-variant-numeric: tabular-nums;
-  font-size: 17px;
+  font-size: 15px;
   vertical-align: baseline;
+  white-space: nowrap;
 }
 .sheet thead th {
   font-family: var(--mono);
@@ -398,8 +399,9 @@ h2 {
 .sheet tbody th {
   text-align: left;
   font-weight: 400;
-  font-size: 20px;
+  font-size: 16px;
   letter-spacing: -0.02em;
+  white-space: normal;
 }
 @media (min-width: 861px) {
   .frame--zipper { background: #0a0a0a; }
