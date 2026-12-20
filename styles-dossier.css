@@ -1,0 +1,377 @@
+/* Exploratory dossier variant. Overlay only; does not change styles.css. */
+
+body.dossier .sheet {
+  padding-left: 48px;
+  overflow: visible;
+}
+body.dossier .sheet-tooth {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.11;
+  mix-blend-mode: overlay;
+  background-image: url("grain.png");
+  background-size: 320px 320px;
+}
+body.dossier .sheet > *:not(.sheet-tooth):not(.punches):not(.margin-notes) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Three binder punches along the left margin, punched through to the desk. */
+body.dossier .punches {
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  pointer-events: none;
+  z-index: 4;
+}
+body.dossier .punches span {
+  position: absolute;
+  left: 5px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #070707;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.85),
+    0 0 0 1px #2a2a2a,
+    0 1px 0 rgba(255, 255, 255, 0.06);
+}
+body.dossier .punches span:nth-child(1) { top: 120px; }
+body.dossier .punches span:nth-child(2) { top: 360px; }
+body.dossier .punches span:nth-child(3) { top: 600px; }
+body.dossier .punches span:nth-child(4) { top: 46%; }
+body.dossier .punches span:nth-child(5) { top: 68%; }
+body.dossier .punches span:nth-child(6) { top: 90%; }
+
+body.dossier .margin-notes {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  z-index: 3;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 90px 0 0;
+  justify-content: flex-start;
+  gap: 180px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+body.dossier .margin-notes span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* CREST-style running header */
+body.dossier .doc-head {
+  position: relative;
+  padding: 10px 18px 14px 12px;
+  border-bottom: 1px solid var(--rule);
+}
+body.dossier .release-line {
+  margin: 0 0 8px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-shadow: 0.55px 0 0 rgba(245, 245, 245, 0.22);
+}
+body.dossier .class-banner {
+  margin: 0 0 10px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-top: 3px double var(--ink);
+  border-bottom: 3px double var(--ink);
+  padding: 4px 0 3px;
+}
+
+body.dossier .doc-control {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr 1fr;
+  gap: 12px 16px;
+  align-items: start;
+  padding-right: 90px;
+}
+body.dossier .doc-fields {
+  display: grid;
+  gap: 4px;
+}
+body.dossier .doc-field {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+body.dossier .doc-field .fld { min-width: 5.6em; }
+body.dossier .route-cell {
+  display: grid;
+  gap: 1px;
+}
+body.dossier .fld {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+body.dossier .doc-field .val,
+body.dossier .initials {
+  font-size: 13px;
+  color: var(--ink);
+}
+body.dossier .typo {
+  letter-spacing: 0.05em;
+  text-shadow: 0.6px 0 0 rgba(245, 245, 245, 0.28);
+}
+body.dossier .routing {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border: 1px solid var(--rule);
+}
+body.dossier .route-cell {
+  padding: 5px 7px 6px;
+  border-right: 1px solid var(--rule);
+}
+body.dossier .route-cell:last-child { border-right: 0; }
+body.dossier .initials {
+  min-height: 1.2em;
+  margin-top: 4px;
+}
+body.dossier .initials.blank {
+  color: var(--muted);
+  letter-spacing: 0.12em;
+}
+
+body.dossier .reviewer-box {
+  border: 1px solid var(--ink);
+  padding: 6px 8px 7px;
+  font-size: 11px;
+  line-height: 1.45;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+body.dossier .reviewer-box .fld { display: inline; margin-right: 6px; }
+body.dossier .reviewer-status {
+  margin: 4px 0;
+  letter-spacing: 0.16em;
+}
+body.dossier .reviewer-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* Red rubber stamp — the only red in the header */
+body.dossier .declass-stamp {
+  position: absolute;
+  top: 36px;
+  right: 10px;
+  z-index: 5;
+  margin: 0;
+  border: 0;
+  outline: none;
+  color: var(--stamp);
+  background: #f5f5f5;
+  padding: 7px 9px 6px;
+  text-align: center;
+  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-size: 13px;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+
+/* Numbered government-form boxes */
+body.dossier .form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--ink);
+  border-left: 1px solid var(--ink);
+}
+body.dossier .form-box {
+  position: relative;
+  padding: 14px 8px 8px 10px;
+  border-right: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  min-height: 58px;
+}
+body.dossier .box-no {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  font-size: 9px;
+  color: var(--muted);
+}
+body.dossier .box-label {
+  position: absolute;
+  top: 4px;
+  left: 18px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+body.dossier .box-val {
+  display: block;
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+/* Full-line mid-letter redaction bars; hover/revealed state lifts them */
+body.dossier {
+  --redact-start: 20%;
+  --redact-end: 62%;
+  --redact-display-start: 20%;
+  --redact-display-end: 66%;
+}
+body.dossier ol.paras {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: item;
+}
+body.dossier ol.paras li {
+  display: block;
+  position: relative;
+  padding-left: 1.85rem;
+  margin: 7px 0;
+}
+body.dossier ol.paras li::before {
+  content: counter(item) ".";
+  counter-increment: item;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+/* Keep the span inline so mid-letter bars clone onto every wrapped line.
+   Grid/flex on the li would blockify the span and leave the last line bare. */
+body.dossier ol.paras .redact,
+body.dossier .detail-list .redact {
+  display: inline;
+  padding: 0 0.2em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Exhibit typography: typed strip, not a manila/grey sticker */
+body.dossier .exhibit-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-top: 8px;
+}
+body.dossier .hero-caption.exhibit-meta { margin-top: 0; padding: 14px 4px 2px; }
+body.dossier .exhibit-id {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+body.dossier .exhibit-tag,
+body.dossier .exhibit-meta .tag {
+  display: block;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+body.dossier .card-ex { margin-top: 0; margin-bottom: 4px; }
+body.dossier .look-grid figcaption,
+body.dossier .look-grid figcaption.exhibit-meta,
+body.dossier .caption {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  margin-top: 8px;
+}
+
+body.dossier .marquee {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+body.dossier .marquee .fld {
+  flex: 0 0 auto;
+  padding-left: 8px;
+}
+
+body.dossier .doc-foot {
+  padding: 14px 18px 16px 12px;
+  border-top: 1px solid var(--rule);
+}
+body.dossier .doc-foot .class-banner { margin-bottom: 10px; }
+body.dossier .doc-foot-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+body.dossier .doc-foot .release-line { margin: 0; }
+
+@media (max-width: 860px) {
+  body.dossier .sheet { padding-left: 32px; margin: 8px; }
+  body.dossier .punches { left: 6px; width: 20px; }
+  body.dossier .punches span { left: 3px; width: 14px; height: 14px; }
+  body.dossier .punches span:nth-child(1) { top: 100px; }
+  body.dossier .punches span:nth-child(2) { top: 300px; }
+  body.dossier .punches span:nth-child(3) { top: 500px; }
+  body.dossier .margin-notes { width: 32px; font-size: 8px; }
+  body.dossier .doc-head { padding: 8px 12px 12px 8px; }
+  body.dossier .doc-control {
+    grid-template-columns: 1fr;
+    padding-right: 0;
+    padding-top: 36px;
+  }
+  body.dossier .declass-stamp {
+    top: 70px;
+    right: 8px;
+    font-size: 11px;
+    padding: 5px 7px 4px;
+  }
+  body.dossier .class-banner {
+    font-size: 12px;
+    letter-spacing: 0.28em;
+  }
+  body.dossier .release-line {
+    font-size: 10px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  body.dossier .form-grid { grid-template-columns: 1fr 1fr; }
+  body.dossier .doc-foot { padding: 12px 12px 14px 8px; }
+}
+
+body.dossier .doc-label,
+body.dossier .field span,
+body.dossier .product-block h3,
+body.dossier .memo-fields dt {
+  color: var(--muted);
+}

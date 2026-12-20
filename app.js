@@ -35,7 +35,7 @@ document.addEventListener("click", (event) => {
   const btn = event.target.closest("[data-add]");
   if (!btn) return;
   const card = btn.closest("[data-product]");
-  const size = card.querySelector("select")?.value || "M";
+  const size = card.querySelector("select")?.value || card.querySelector(".size.is-on")?.dataset.size || "M";
   addItem({
     id: card.dataset.id,
     name: card.dataset.name,
@@ -50,7 +50,7 @@ function renderCart() {
   if (!root) return;
   const items = readCart();
   if (!items.length) {
-    root.innerHTML = `<p class="muted">Your bag is empty. The algorithm has nothing to hide.</p>`;
+    root.innerHTML = `<p class="muted">Your bag is empty.</p>`;
     return;
   }
   const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);
@@ -66,7 +66,7 @@ function renderCart() {
       </div>
     `).join("")}
     <div class="card-body"><strong>Total</strong><strong>${money(total)}</strong></div>
-    <p class="notice">Checkout is not connected yet. This bag is a demo so you can see the flow. When you are ready, swap this for Shopify, Square, or Stripe.</p>
+    <p class="notice">Checkout is not connected yet. This bag is a demo so you can see the flow.</p>
     <button class="btn" id="clear-cart" type="button">Clear bag</button>
   `;
   document.getElementById("clear-cart")?.addEventListener("click", () => {
@@ -87,15 +87,64 @@ document.addEventListener("click", (event) => {
   }
 });
 
+document.addEventListener("click", (event) => {
+  const redact = event.target.closest(".redact");
+  if (!redact) return;
+  redact.classList.toggle("is-revealed");
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  const redact = event.target.closest?.(".redact");
+  if (!redact) return;
+  event.preventDefault();
+  redact.classList.toggle("is-revealed");
+});
+
 document.addEventListener("DOMContentLoaded", () => {
   updateCartCount();
   renderCart();
+
+  document.querySelectorAll("[data-notify]").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const email = form.querySelector('input[type="email"]');
+      if (email && !email.value) {
+        email.focus();
+        return;
+      }
+      const success = form.parentElement.querySelector("[data-notify-success]")
+        || document.querySelector("[data-notify-success]");
+      if (success) success.hidden = false;
+      form.reset();
+    });
+  });
+
   const form = document.querySelector("[data-contact]");
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
     const data = new FormData(form);
     const subject = encodeURIComponent("Shadowbanned inquiry");
     const body = encodeURIComponent(`Name: ${data.get("name")}\nEmail: ${data.get("email")}\n\n${data.get("message")}`);
-    window.location.href = `mailto:info@shadowbanned.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:info@shadowbannedofficial.com?subject=${subject}&body=${body}`;
+  });
+
+  const mainImg = document.querySelector(".gallery-main img");
+  document.querySelectorAll("[data-thumb]").forEach((thumb) => {
+    thumb.addEventListener("click", () => {
+      const img = thumb.querySelector("img");
+      if (!mainImg || !img) return;
+      mainImg.src = img.getAttribute("src");
+      mainImg.alt = img.getAttribute("alt") || mainImg.alt;
+      document.querySelectorAll("[data-thumb]").forEach((el) => el.classList.remove("is-on"));
+      thumb.classList.add("is-on");
+    });
+  });
+
+  document.querySelectorAll("[data-sizes] .size").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-sizes] .size").forEach((el) => el.classList.remove("is-on"));
+      btn.classList.add("is-on");
+    });
   });
 });

@@ -3,137 +3,441 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SHADOWBANNED</title>
-  <meta name="description" content="Shadowbanned. Visibility restricted." />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" />
-  <style>
-    * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; background: #000; }
-    .gate {
-      position: fixed;
-      inset: 0;
-      overflow: hidden;
-      background: #000;
-    }
-    .gate video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center center;
-    }
-    .wash {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: radial-gradient(ellipse at center, rgba(0, 18, 0, 0.15), rgba(0, 8, 0, 0.55));
-    }
-    .rain {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 2;
-      pointer-events: none;
-    }
-    .enter {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%) scale(2);
-      z-index: 3;
-      color: #fff;
-      background: transparent;
-      border: none;
-      padding: 16px 36px;
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
-      font-size: 13px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      text-decoration: none;
-    }
-    .enter::after {
-      content: "";
-      position: absolute;
-      left: 22%;
-      right: 9%;
-      top: 47%;
-      height: 5px;
-      background: #fff;
-      pointer-events: none;
-    }
-    .enter:hover {
-      color: #000;
-    }
-    @media (max-width: 860px) {
-      .gate { height: 100dvh; }
-      .gate video { object-fit: cover; object-position: center center; }
-      .enter { transform: translate(-50%, -50%) scale(1.35); }
-    }
-  </style>
+  <title>Shadowbanned — Drop 01</title>
+  <meta name="description" content="Shadowbanned is an independent luxury label founded by B. Moore. NYC, LA, DAL, MIA." />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles-dossier.css" />
 </head>
-<body>
-  <section class="gate">
-    <video id="gate-video" autoplay muted loop playsinline></video>
-    <canvas class="rain" id="rain"></canvas>
-    <a class="enter" href="home.html">Enter</a>
-  </section>
-  <script>
-    const gate = document.getElementById("gate-video");
-    const mobile = window.matchMedia("(max-width: 860px)").matches;
-    gate.src = mobile ? "videos/bb-tall.mp4" : "videos/bb-wide.mp4";
-    gate.play().catch(() => {});
+<body class="dossier">
+  <header class="nav">
+    <a class="logo" href="index.html"><img src="logo.png" alt="Shadowbanned" /></a>
+    <button class="menu-toggle" type="button">Menu</button>
+    <nav class="nav-links">
+      <a href="#shop">Shop</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#about">About</a>
+      <a href="#notify">Contact</a>
+    </nav>
+    <a class="nav-end" href="#notify">Notify me</a>
+  </header>
 
-    const canvas = document.getElementById("rain");
-    const ctx = canvas.getContext("2d");
-    const glyphs = "0123456789";
-    let columns = [];
-    let fontSize = 16;
-    const trail = 18;
+  <main class="sheet">
+    <div class="sheet-tooth" aria-hidden="true"></div>
+    <div class="punches" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <aside class="margin-notes" aria-hidden="true">
+      <span>VOL. I</span>
+      <span>FILE</span>
+      <span>COPY 2</span>
+    </aside>
 
-    function size() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      fontSize = Math.max(14, Math.round(window.innerWidth / 90));
-      const gap = fontSize / 8;
-      const count = Math.ceil(canvas.width / gap) + 1;
-      columns = Array.from({ length: count }, () => ({
-        y: Math.random() * canvas.height,
-        speed: 1.4 + Math.random() * 2.2,
-        bright: Math.random() > 0.45,
-        chars: Array.from({ length: trail }, () => glyphs[Math.floor(Math.random() * glyphs.length)])
-      }));
-    }
+    <header class="doc-head">
+      <p class="release-line">Approved For Release 2027/01/01 : SB-RDP01-00001</p>
+      <p class="class-banner">DECLASSIFIED</p>
+      <div class="doc-control">
+        <div class="doc-fields">
+          <div class="doc-field"><span class="fld">DOC NO.</span><span class="val typo">SB-RDP01-00001</span></div>
+          <div class="doc-field"><span class="fld">ORIG. DATE</span><span class="val">01 JAN 2027</span></div>
+          <div class="doc-field"><span class="fld">PAGE</span><span class="val">1 OF 4</span></div>
+        </div>
+        <div class="routing">
+          <div class="route-cell"><span class="fld">ORIG.</span><span class="initials">BM</span></div>
+          <div class="route-cell"><span class="fld">REVIEW</span><span class="initials blank">_____</span></div>
+          <div class="route-cell"><span class="fld">APPROVED</span><span class="initials blank">_____</span></div>
+        </div>
+        <div class="reviewer-box">
+          <div><span class="fld">DOCUMENT NO.</span> SB-RDP01-00001</div>
+          <div class="reviewer-status">DECLASSIFIED</div>
+          <div class="reviewer-meta"><span>DATE: 01 JAN 2027</span><span>REVIEWER: BM</span></div>
+        </div>
+      </div>
+      <p class="declass-stamp" aria-hidden="true">DECLASSIFIED<br>RELEASED</p>
+    </header>
 
-    function draw() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.font = fontSize + "px 'IBM Plex Mono', monospace";
-      ctx.textBaseline = "top";
-      const gap = fontSize / 8;
-      for (let i = 0; i < columns.length; i++) {
-        const col = columns[i];
-        const x = i * gap;
-        for (let t = 0; t < trail; t++) {
-          const fade = 1 - t / trail;
-          if (col.bright && t === 0) ctx.fillStyle = "rgba(255,255,255,1)";
-          else if (col.bright && t < 3) ctx.fillStyle = "rgba(255,255,255," + (0.75 * fade).toFixed(3) + ")";
-          else ctx.fillStyle = "rgba(255,255,255," + (fade * 0.42).toFixed(3) + ")";
-          ctx.fillText(col.chars[t], x, col.y - t * fontSize);
-        }
-        if (Math.random() > 0.94) col.chars[0] = glyphs[Math.floor(Math.random() * glyphs.length)];
-        col.chars.pop();
-        col.chars.unshift(glyphs[Math.floor(Math.random() * glyphs.length)]);
-        col.y += col.speed;
-        if (col.y - trail * fontSize > canvas.height) col.y = -fontSize;
-      }
-      requestAnimationFrame(draw);
-    }
+    <section id="campaign" class="hero">
+      <div class="hero-copy">
+        <div class="logo-slot">
+          <img class="hero-logo" src="images/nyfw.png" alt="Shadowbanned NYFW F/W 2027" />
+        </div>
+        <p class="doc-label">Drop 01</p>
+        <div class="form-grid">
+          <div class="form-box">
+            <span class="box-no">1</span>
+            <span class="box-label">PLACE</span>
+            <span class="box-val">NYC, LA, DAL, MIA</span>
+          </div>
+          <div class="form-box">
+            <span class="box-no">2</span>
+            <span class="box-label">LABEL</span>
+            <span class="box-val">Shadowbanned</span>
+          </div>
+          <div class="form-box">
+            <span class="box-no">3</span>
+            <span class="box-label">DROP</span>
+            <span class="box-val">Drop 01</span>
+          </div>
+          <div class="form-box">
+            <span class="box-no">4</span>
+            <span class="box-label">REF</span>
+            <span class="box-val typo">SB-RDP01-00001</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <p class="seal">Drop 01<br>SB-001</p>
+        <div class="print clip-l rot-a">
+          <div class="print-mat">
+            <div class="print-film">
+              <img class="photo" src="images/hero.jpg" alt="Shadowbanned campaign, vintage black crewneck" />
+            </div>
+          </div>
+        </div>
+        <div class="hero-caption exhibit-meta">
+          <span class="exhibit-id">EXHIBIT A</span>
+          <span class="exhibit-tag">Look 01 · Vintage black · Soho, New York</span>
+        </div>
+      </div>
+      <div class="hero-pitch">
+        <div>
+          <h1><span class="redact is-revealed" tabindex="0">Heavyweight cotton.</span></h1>
+          <p class="hover-note">Hover state — the bar lifts</p>
+        </div>
+        <ol class="paras">
+          <li><span class="redact" tabindex="0">480gsm french terry crewneck. Limited run.</span></li>
+          <li><span class="redact" tabindex="0">Body: 100% cotton. Oversized. Made in Portugal.</span></li>
+        </ol>
+        <form class="signup" data-notify>
+          <div class="signup-row">
+            <label class="signup-email"><span class="sr-only">Email</span>
+              <input type="email" name="email" placeholder="Email" autocomplete="email" />
+            </label>
+            <button class="btn" type="submit">Notify me</button>
+          </div>
+          <p class="consent">Drop news only. Unsubscribe anytime.</p>
+        </form>
+      </div>
+    </section>
 
-    size();
-    window.addEventListener("resize", size);
-    draw();
-  </script>
+    <div class="marquee"><span class="fld">SPEC.</span> <span>SB-001 SPEC  *  480 GSM COTTON FRENCH TERRY  *  BODY 100% COTTON  *  DIAGONAL LOOPBACK  *  OVERSIZED FIT  *  DOUBLE NEEDLE STITCHED SHOULDERS, WAIST AND CUFFS  *  ULTRA HEAVYWEIGHT 2X2 RIBBING  *  PRE-SHRUNK, GARMENT DYED, 0–3% SHRINKAGE  *  MADE IN PORTUGAL  *  LIMITED RUN</span></div>
+
+    <section id="shop" class="section">
+      <div class="section-head">
+        <h2>Drop 01</h2>
+        <p class="doc-label">The crewneck</p>
+      </div>
+      <div class="feature">
+        <div class="feature-photo">
+          <div class="print clip-r rot-b">
+            <div class="print-mat">
+              <div class="print-film">
+                <img src="images/tee.jpg" alt="Shadowbanned Crewneck Vintage Black" />
+              </div>
+            </div>
+          </div>
+          <div class="exhibit-meta"><span class="exhibit-id">EXHIBIT B</span><span class="exhibit-tag">Vintage black</span></div>
+        </div>
+        <div>
+          <p class="doc-label">Limited run</p>
+          <h2>Shadowbanned Crewneck</h2>
+          <p class="muted">Vintage Black</p>
+          <p class="price">$225</p>
+          <p>480gsm cotton french terry, diagonal loopback. Oversized. Made in Portugal.</p>
+          <ul class="detail-list">
+            <li>Body: 100% cotton</li>
+            <li><span class="redact" tabindex="0">Hem and cuffs in heavyweight 2x2 rib</span></li>
+            <li><span class="redact" tabindex="0">Shoulders, waist, and cuffs double-needle stitched</span></li>
+            <li>Garment dyed and pre-shrunk, about 0–3% shrinkage</li>
+            <li><span class="redact" tabindex="0">Vintage black can vary slightly from piece to piece</span></li>
+            <li>Limited run</li>
+          </ul>
+          <form class="signup" data-notify>
+            <div class="signup-row">
+              <label class="signup-email"><span class="sr-only">Email</span>
+                <input type="email" name="email" placeholder="Email" autocomplete="email" />
+              </label>
+              <button class="btn" type="submit">Notify me</button>
+            </div>
+            <p class="consent">Drop news only. Unsubscribe anytime.</p>
+          </form>
+          <div class="actions" style="margin-top:14px">
+            <a class="btn btn-ghost" href="product.html">The crewneck</a>
+          </div>
+          <div class="feature-back-wrap">
+            <div class="print clip-l rot-e">
+              <div class="print-mat">
+                <div class="print-film">
+                  <img src="images/drop-tee.jpg" alt="Shadowbanned Crewneck, back wordmark" />
+                </div>
+              </div>
+            </div>
+            <div class="exhibit-meta"><span class="exhibit-id">EXHIBIT C</span><span class="exhibit-tag">Back · Vintage black</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="next" class="section" style="padding-top:8px">
+      <div class="section-head">
+        <h2>Next</h2>
+        <p class="doc-label">Drop 02</p>
+      </div>
+      <p style="margin-top:0;margin-bottom:18px">240gsm cotton jersey. Oversized, boxy fit. $150. Made in Portugal.</p>
+      <div class="tee-grid">
+        <article class="card">
+          <div class="print clip-l rot-c">
+            <div class="print-mat">
+              <div class="print-film swatch">
+                <img src="images/shadowbanned-tee.jpg" alt="Shadowbanned Tee Black" />
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="exhibit-meta card-ex"><span class="exhibit-id">EXHIBIT D</span><span class="tag">Tee · 240gsm</span></div>
+            <h3>SHADOWBANNED TEE<br>Black</h3>
+            <div class="coming">Next release</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="print clip-r rot-d">
+            <div class="print-mat">
+              <div class="print-film swatch">
+                <img src="images/hoodie.jpg" alt="Shadowbanned Tee Natural White" />
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="exhibit-meta card-ex"><span class="exhibit-id">EXHIBIT E</span><span class="tag">Tee · 240gsm</span></div>
+            <h3>SHADOWBANNED TEE<br>Natural White</h3>
+            <div class="coming">Next release</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="print clip-c rot-a">
+            <div class="print-mat">
+              <div class="print-film swatch">
+                <img src="images/low-signal.jpg" alt="Shadowbanned Tee Light Gray" />
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="exhibit-meta card-ex"><span class="exhibit-id">EXHIBIT F</span><span class="tag">Tee · 240gsm</span></div>
+            <h3>SHADOWBANNED TEE<br>Light Gray</h3>
+            <div class="coming">Next release</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="print clip-l rot-f">
+            <div class="print-mat">
+              <div class="print-film swatch">
+                <img src="images/night-stamp.jpg" alt="Shadowbanned Tee White on White" />
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="exhibit-meta card-ex"><span class="exhibit-id">EXHIBIT G</span><span class="tag">Tee · 240gsm</span></div>
+            <h3>SHADOWBANNED TEE<br>White on White</h3>
+            <div class="coming">Next release</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="print clip-r rot-b">
+            <div class="print-mat">
+              <div class="print-film swatch">
+                <img src="images/bone-tee.jpg" alt="Psyop Tee Natural White" />
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="exhibit-meta card-ex"><span class="exhibit-id">EXHIBIT H</span><span class="tag">Tee · 240gsm</span></div>
+            <h3>PSYOP TEE<br>Natural White</h3>
+            <div class="coming">Next release</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="lookbook">
+      <div class="section">
+        <div class="section-head">
+          <h2>Lookbook</h2>
+          <p class="doc-label">Drop 01</p>
+        </div>
+        <p style="margin-top:0;margin-bottom:18px">Campaign photographs.</p>
+        <div class="look-grid">
+          <figure>
+            <div class="print clip-ml rot-e">
+              <div class="print-mat">
+                <div class="print-film">
+                  <img src="images/drop-tee.jpg" alt="Vintage black crewneck, back view" />
+                </div>
+              </div>
+            </div>
+            <figcaption class="exhibit-meta"><span class="exhibit-id">EXHIBIT I</span><span class="exhibit-tag">Crewneck · Vintage black</span></figcaption>
+          </figure>
+          <figure>
+            <div class="print clip-r rot-d">
+              <div class="print-mat">
+                <div class="print-film">
+                  <img src="images/shop-hero.jpg" alt="Two tees on a stair" />
+                </div>
+              </div>
+            </div>
+            <figcaption class="exhibit-meta"><span class="exhibit-id">EXHIBIT J</span><span class="exhibit-tag">Tee · Natural white</span></figcaption>
+          </figure>
+          <figure>
+            <div class="print clip-l rot-f">
+              <div class="print-mat">
+                <div class="print-film">
+                  <img src="images/about-hero.jpg" alt="Grey tee, back view" />
+                </div>
+              </div>
+            </div>
+            <figcaption class="exhibit-meta"><span class="exhibit-id">EXHIBIT K</span><span class="exhibit-tag">Tee · Light gray</span></figcaption>
+          </figure>
+          <figure>
+            <div class="print clip-c rot-a">
+              <div class="print-mat">
+                <div class="print-film">
+                  <img src="images/contact-hero.jpg" alt="Crewneck on the Brooklyn Bridge" />
+                </div>
+              </div>
+            </div>
+            <figcaption class="exhibit-meta"><span class="exhibit-id">EXHIBIT L</span><span class="exhibit-tag">Crewneck · Brooklyn Bridge</span></figcaption>
+          </figure>
+          <figure>
+            <div class="print clip-r rot-e">
+              <div class="print-mat">
+                <div class="print-film">
+                  <img src="images/drop-hoodie.jpg" alt="Black tees, two figures" />
+                </div>
+              </div>
+            </div>
+            <figcaption class="exhibit-meta"><span class="exhibit-id">EXHIBIT M</span><span class="exhibit-tag">Tee · Black</span></figcaption>
+          </figure>
+          <figure>
+            <div class="print clip-l rot-h">
+              <div class="print-mat">
+                <div class="print-film">
+                  <img src="images/bone-tee.jpg" alt="Psyop Tee, natural white, on a stair" />
+                </div>
+              </div>
+            </div>
+            <figcaption class="exhibit-meta"><span class="exhibit-id">EXHIBIT N</span><span class="exhibit-tag">Psyop tee · Natural white</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about-block">
+      <div class="about-copy">
+        <p class="doc-label">The label</p>
+        <p>Shadowbanned is an independent luxury label founded by B. Moore. NYC, LA, DAL, MIA.</p>
+      </div>
+      <figure class="exhibit">
+        <p class="seal">Drop 01<br>SB-001</p>
+        <div class="print clip-l rot-g">
+          <div class="print-mat">
+            <div class="print-film">
+              <img src="images/about-hero.jpg" alt="Person from behind in a grey Shadowbanned tee" />
+            </div>
+          </div>
+        </div>
+        <div class="exhibit-meta"><span class="exhibit-id">EXHIBIT O</span><span class="exhibit-tag">Look 03</span></div>
+      </figure>
+    </section>
+
+    <section id="notify" class="section">
+      <div class="contact-grid">
+        <div>
+          <p class="doc-label">Drop 01</p>
+          <h2>Notify me</h2>
+          <p>Leave an email for drop news, or write with a question.</p>
+          <form class="signup signup-block" data-notify>
+            <div class="signup-row">
+              <label class="signup-email"><span class="sr-only">Email</span>
+                <input type="email" name="email" placeholder="Email" autocomplete="email" />
+              </label>
+              <button class="btn" type="submit">Notify me</button>
+            </div>
+            <p class="consent">Drop news only. Unsubscribe anytime.</p>
+          </form>
+          <div class="signup-success-demo" hidden data-notify-success>
+            <p class="signup-success">You’re on the list.</p>
+            <p class="hover-note">Success state</p>
+          </div>
+          <p class="muted" style="margin-top:18px">Questions: info@shadowbannedofficial.com</p>
+        </div>
+        <figure class="exhibit">
+          <div class="print clip-r rot-b">
+            <div class="print-mat">
+              <div class="print-film">
+                <img src="images/contact-hero.jpg" alt="Person on a phone, Brooklyn Bridge behind" />
+              </div>
+            </div>
+          </div>
+          <div class="exhibit-meta"><span class="exhibit-id">EXHIBIT P</span><span class="exhibit-tag">Look 04</span></div>
+        </figure>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <nav class="footer-col" aria-label="Shop">
+          <a href="#shop">Shop</a>
+          <a href="#lookbook">Lookbook</a>
+          <a href="#about">About</a>
+          <a href="#notify">Contact</a>
+        </nav>
+        <nav class="footer-col" aria-label="Help">
+          <a href="product.html">Size guide</a>
+          <a href="contact.html">Shipping &amp; returns</a>
+          <a href="product.html">Care</a>
+        </nav>
+        <nav class="footer-col" aria-label="Legal">
+          <a href="contact.html">Privacy</a>
+          <a href="contact.html">Terms</a>
+          <a href="https://www.instagram.com/shadowbannedofficial/">Instagram</a>
+        </nav>
+      </div>
+      <p class="clip-credit">Paper-clip photograph: Svdmolen, Wikimedia Commons, CC BY 2.5.</p>
+      <div class="footer-meta">
+        <div>@shadowbannedofficial</div>
+        <div>info@shadowbannedofficial.com</div>
+      </div>
+    </footer>
+    <footer class="doc-foot">
+      <p class="class-banner">DECLASSIFIED</p>
+      <div class="doc-foot-row">
+        <span>DOC NO. SB-RDP01-00001</span>
+        <span>PAGE 1 OF 4</span>
+        <span>DROP 01</span>
+      </div>
+      <p class="release-line">Approved For Release 2027/01/01 : SB-RDP01-00001</p>
+    </footer>
+  </main>
+
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <filter id="film-look" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="11" stitchTiles="stitch" result="noise"/>
+    <feColorMatrix in="noise" type="matrix" result="mono" values="0.3333 0.3333 0.3333 0 0 0.3333 0.3333 0.3333 0 0 0.3333 0.3333 0.3333 0 0 0 0 0 1 0"/>
+    <feComponentTransfer in="mono" result="grain">
+      <feFuncR type="linear" slope="0.55" intercept="0.225"/>
+      <feFuncG type="linear" slope="0.55" intercept="0.225"/>
+      <feFuncB type="linear" slope="0.55" intercept="0.225"/>
+      <feFuncA type="constant" intercept="1"/>
+    </feComponentTransfer>
+    <feBlend in="SourceGraphic" in2="grain" mode="overlay" result="grained"/>
+    <feComposite in="grained" in2="SourceGraphic" operator="in"/>
+  </filter>
+</svg>
+
+
+
+  <div class="toast"></div>
+  <script src="app.js"></script>
 </body>
 </html>

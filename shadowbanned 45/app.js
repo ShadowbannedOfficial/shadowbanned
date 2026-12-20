@@ -96,6 +96,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const data = new FormData(form);
     const subject = encodeURIComponent("Shadowbanned inquiry");
     const body = encodeURIComponent(`Name: ${data.get("name")}\nEmail: ${data.get("email")}\n\n${data.get("message")}`);
-    window.location.href = `mailto:info@shadowbanned.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:info@shadowbannedofficial.com?subject=${subject}&body=${body}`;
   });
 });

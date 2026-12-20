@@ -1,0 +1,16 @@
+Paper-clip photograph
+---------------------
+File:    Paperclip-01 (xndr).jpg
+Source:  https://commons.wikimedia.org/wiki/File:Paperclip-01_(xndr).jpg
+Author:  Svdmolen (Wikimedia Commons)
+License: Creative Commons Attribution 2.5 Generic (CC BY 2.5)
+         https://creativecommons.org/licenses/by/2.5/
+         (the file is also offered under CC BY-SA 3.0 and GFDL; this project uses CC BY 2.5)
+
+Modifications for these mockups:
+- White background removed and residual table shadow stripped
+- Image rotated so the clip stands vertically, crown at the top
+- Split into front and back layers so the outer loop sits over the print
+  and the inner loop tucks behind the top edge
+- Soft contact and ambient shadows added
+- Cropped and downscaled for the page
