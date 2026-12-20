@@ -3,144 +3,192 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Shop — SHADOWBANNED</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <title>Shop — Shadowbanned</title>
+  <meta name="description" content="Shadowbanned Drop 01 crewneck and Drop 02 tees." />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles-dossier.css" />
 </head>
-<body>
+<body class="dossier">
   <header class="nav">
     <a class="logo" href="index.html"><img src="logo.png" alt="Shadowbanned" /></a>
     <button class="menu-toggle" type="button" aria-label="Menu">Menu</button>
     <nav class="nav-links">
-      <a href="home.html">Home</a>
-      <a class="active" href="shop.html">Shop</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+      <a class="active" href="index.html#shop">Shop</a>
+      <a href="index.html#lookbook">Lookbook</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#notify">Contact</a>
     </nav>
-    <a class="cart-pill" href="cart.html" data-cart-count>Bag 0</a>
+    <a class="nav-end" href="cart.html" data-cart-count>Bag 0</a>
   </header>
 
-  <section class="shop-hero">
-    <img src="images/shop-hero.jpg" alt="Shadowbanned on the stairs" />
-    <div class="shop-hero-copy">
-      <div class="kicker">Drop 01 · Restricted visibility</div>
-      <div>
-        <h1><span class="redact">Shop</span></h1>
-        <p class="lede"><span class="redact">Three pieces. One color story. Graphics small enough to miss if you are scrolling past.</span></p>
-      </div>
+  <main class="sheet">
+    <div class="sheet-tooth" aria-hidden="true"></div>
+    <div class="file-banner">
+      <span>Shadowbanned</span>
+      <span>SB-RDP01-00001</span>
+      <span>Drop 01</span>
     </div>
-  </section>
 
-  <section class="section">
-    <div class="grid">
-      <article class="card" data-product data-id="void-tee" data-name="Shadowbanned Crewneck Vintage Black" data-price="22500">
-        <div class="swatch"><img src="images/tee.jpg?v=2" alt="Shadowbanned Crewneck Vintage Black" style="object-position:center 18%" /></div>
-        <div class="card-body" style="display:block">
-          <div class="tag">Heavyweight crew · 480gsm</div>
-          <h3>SHADOWBANNED CREWNECK<br>Vintage Black</h3>
-          <p class="muted">100% Cotton. Heavyweight. Oversized, boxy fit. Branded hardware. Made in Portugal.</p>
+    <section class="section">
+      <div class="section-head">
+        <h2>Drop 01</h2>
+        <p class="doc-label">The crewneck</p>
+      </div>
+      <article class="feature" data-product data-id="void-tee" data-name="Shadowbanned Crewneck Vintage Black" data-price="22500">
+        <div class="feature-photo">
+          <div class="print clip-r rot-b">
+            <div class="print-mat">
+              <div class="print-film">
+                <img src="images/tee.jpg" alt="Shadowbanned Crewneck Vintage Black" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="doc-label">Limited run</p>
+          <h2>Shadowbanned Crewneck</h2>
+          <p class="muted">Vintage Black</p>
+          <p class="price">$225</p>
+          <p>480gsm cotton french terry, diagonal loopback. Oversized. Made in Portugal.</p>
           <label class="tag">Size
             <select>
               <option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option>
             </select>
           </label>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
-            <span class="price">$225</span>
-            <button class="btn" type="button" data-add>Add</button>
+          <div class="actions" style="margin-top:14px">
+            <button class="btn" type="button" data-add>Add to bag</button>
+            <a class="btn btn-ghost" href="product.html">The crewneck</a>
           </div>
         </div>
       </article>
-      <article class="card" data-product data-id="restricted-hood" data-name="Shadowbanned Tee Natural White" data-price="15000">
-        <div class="swatch"><img src="images/hoodie.jpg?v=2" alt="Shadowbanned Tee Natural White" style="object-position:center 12%" /></div>
-        <div class="card-body" style="display:block">
-          <div class="tag">HEAVYWEIGHT TEE - 240GSM</div>
-          <h3>SHADOWBANNED TEE<br>Natural White</h3>
-          <p class="muted">100% Cotton. Heavyweight. Oversized, boxy fit. Branded hardware. Made in Portugal.</p>
-          <label class="tag">Size
-            <select>
-              <option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option>
-            </select>
-          </label>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
-            <span class="price">$150</span>
-            <button class="btn" type="button" data-add>Add</button>
+    </section>
+
+    <section class="section" style="padding-top:8px">
+      <div class="section-head">
+        <h2>Next</h2>
+        <p class="doc-label">Drop 02</p>
+      </div>
+      <p style="margin-top:0;margin-bottom:18px">240gsm cotton jersey. Oversized, boxy fit. $150. Made in Portugal.</p>
+      <div class="tee-grid">
+        <article class="card">
+          <div class="print clip-l rot-c">
+            <div class="print-mat">
+              <div class="print-film swatch">
+                <img src="images/shadowbanned-tee.jpg" alt="Shadowbanned Tee Black" />
+              </div>
+            </div>
           </div>
-        </div>
-      </article>
-      <article class="card" data-product data-id="shadowbanned-tee" data-name="Shadowbanned Tee Black" data-price="15000">
-        <div class="swatch"><img src="images/shadowbanned-tee.jpg?v=3" alt="Shadowbanned Tee Black" style="object-position:center 16%" /></div>
-        <div class="card-body" style="display:block">
-          <div class="tag">HEAVYWEIGHT TEE - 240GSM</div>
-          <h3>SHADOWBANNED TEE<br>Black</h3>
-          <p class="muted">100% Cotton. Heavyweight. Oversized, boxy fit. Branded hardware. Made in Portugal.</p>
-          <label class="tag">Size
-            <select>
-              <option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option>
-            </select>
-          </label>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
-            <span class="price">$150</span>
-            <button class="btn" type="button" data-add>Add</button>
+          <div class="card-body">
+            <h3>SHADOWBANNED TEE<br>Black</h3>
+            <p class="price">$150</p>
+            <div class="coming">Next release</div>
           </div>
-        </div>
-      </article>
-      <article class="card" data-product data-id="low-signal-crew" data-name="Shadowbanned Tee Light Gray" data-price="15000">
-        <div class="swatch"><img src="images/low-signal.jpg?v=1" alt="Shadowbanned Tee Light Gray" style="object-position:center 14%" /></div>
-        <div class="card-body" style="display:block">
-          <div class="tag">HEAVYWEIGHT TEE - 240GSM</div>
-          <h3>SHADOWBANNED TEE<br>Light Gray</h3>
-          <p class="muted">100% Cotton. Heavyweight. Oversized, boxy fit. Branded hardware. Made in Portugal.</p>
-          <label class="tag">Size
-            <select>
-              <option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option>
-            </select>
-          </label>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
-            <span class="price">$150</span>
-            <button class="btn" type="button" data-add>Add</button>
+        </article>
+        <article class="card">
+          <div class="print clip-r rot-d">
+            <div class="print-mat">
+              <div class="print-film swatch">
+                <img src="images/hoodie.jpg" alt="Shadowbanned Tee Natural White" />
+              </div>
+            </div>
           </div>
-        </div>
-      </article>
-      <article class="card" data-product data-id="bone-tee" data-name="Psyop Tee Natural White" data-price="15000">
-        <div class="swatch"><img src="images/bone-tee.jpg?v=1" alt="Psyop Tee Natural White" style="object-position:center 12%" /></div>
-        <div class="card-body" style="display:block">
-          <div class="tag">HEAVYWEIGHT TEE - 240GSM</div>
-          <h3>PSYOP TEE<br>Natural White</h3>
-          <p class="muted">100% Cotton. Heavyweight. Oversized, boxy fit. Branded hardware. Made in Portugal.</p>
-          <label class="tag">Size
-            <select>
-              <option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option>
-            </select>
-          </label>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
-            <span class="price">$150</span>
-            <button class="btn" type="button" data-add>Add</button>
+          <div class="card-body">
+            <h3>SHADOWBANNED TEE<br>Natural White</h3>
+            <p class="price">$150</p>
+            <div class="coming">Next release</div>
           </div>
-        </div>
-      </article>
-      <article class="card" data-product data-id="night-stamp" data-name="Shadowbanned Tee White on White" data-price="15000">
-        <div class="swatch"><img src="images/night-stamp.jpg?v=2" alt="Shadowbanned Tee White on White" style="object-position:center 20%" /></div>
-        <div class="card-body" style="display:block">
-          <div class="tag">HEAVYWEIGHT TEE - 240GSM</div>
-          <h3>SHADOWBANNED TEE<br>White on White</h3>
-          <p class="muted">100% Cotton. Heavyweight. Oversized, boxy fit. Branded hardware. Made in Portugal.</p>
-          <label class="tag">Size
-            <select>
-              <option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option>
-            </select>
-          </label>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
-            <span class="price">$150</span>
-            <button class="btn" type="button" data-add>Add</button>
+        </article>
+        <article class="card">
+          <div class="print clip-c rot-a">
+            <div class="print-mat">
+              <div class="print-film swatch">
+                <img src="images/low-signal.jpg" alt="Shadowbanned Tee Light Gray" />
+              </div>
+            </div>
           </div>
-        </div>
-      </article>
-    </div>
-  </section>
-  <footer>
-    <div>@shadowbannedofficial</div>
-    <div>info@shadowbannedofficial.com</div>
-  </footer>
+          <div class="card-body">
+            <h3>SHADOWBANNED TEE<br>Light Gray</h3>
+            <p class="price">$150</p>
+            <div class="coming">Next release</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="print clip-l rot-f">
+            <div class="print-mat">
+              <div class="print-film swatch">
+                <img src="images/night-stamp.jpg" alt="Shadowbanned Tee White on White" />
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>SHADOWBANNED TEE<br>White on White</h3>
+            <p class="price">$150</p>
+            <div class="coming">Next release</div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="print clip-r rot-b">
+            <div class="print-mat">
+              <div class="print-film swatch">
+                <img src="images/bone-tee.jpg" alt="Psyop Tee Natural White" />
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>PSYOP TEE<br>Natural White</h3>
+            <p class="price">$150</p>
+            <div class="coming">Next release</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <nav class="footer-col" aria-label="Shop">
+          <a href="index.html#shop">Shop</a>
+          <a href="index.html#lookbook">Lookbook</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#notify">Contact</a>
+        </nav>
+        <nav class="footer-col" aria-label="Help">
+          <a href="product.html">Size guide</a>
+          <a href="contact.html">Shipping &amp; returns</a>
+          <a href="product.html">Care</a>
+        </nav>
+        <nav class="footer-col" aria-label="Legal">
+          <a href="contact.html">Privacy</a>
+          <a href="contact.html">Terms</a>
+          <a href="https://www.instagram.com/shadowbannedofficial/">Instagram</a>
+        </nav>
+      </div>
+      <p class="clip-credit">Paper-clip photograph: Svdmolen, Wikimedia Commons, CC BY 2.5.</p>
+      <div class="footer-meta">
+        <div>@shadowbannedofficial</div>
+        <div>info@shadowbannedofficial.com</div>
+      </div>
+    </footer>
+  </main>
+
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <filter id="film-look" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="11" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" result="mono" values="0.3333 0.3333 0.3333 0 0 0.3333 0.3333 0.3333 0 0 0.3333 0.3333 0.3333 0 0 0 0 0 1 0"/>
+      <feComponentTransfer in="mono" result="grain">
+        <feFuncR type="linear" slope="0.55" intercept="0.225"/>
+        <feFuncG type="linear" slope="0.55" intercept="0.225"/>
+        <feFuncB type="linear" slope="0.55" intercept="0.225"/>
+        <feFuncA type="constant" intercept="1"/>
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" in2="grain" mode="overlay" result="grained"/>
+      <feComposite in="grained" in2="SourceGraphic" operator="in"/>
+    </filter>
+  </svg>
   <div class="toast"></div>
   <script src="app.js"></script>
 </body>

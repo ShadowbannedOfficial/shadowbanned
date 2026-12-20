@@ -3,42 +3,95 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Contact — SHADOWBANNED</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <title>Contact — Shadowbanned</title>
+  <meta name="description" content="Write to Shadowbanned at info@shadowbannedofficial.com." />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles-dossier.css" />
 </head>
-<body>
+<body class="dossier">
   <header class="nav">
     <a class="logo" href="index.html"><img src="logo.png" alt="Shadowbanned" /></a>
     <button class="menu-toggle" type="button" aria-label="Menu">Menu</button>
     <nav class="nav-links">
-      <a href="home.html">Home</a>
-      <a href="shop.html">Shop</a>
-      <a href="about.html">About</a>
+      <a href="index.html#shop">Shop</a>
+      <a href="index.html#lookbook">Lookbook</a>
+      <a href="index.html#about">About</a>
       <a class="active" href="contact.html">Contact</a>
     </nav>
-    <a class="cart-pill" href="cart.html" data-cart-count>Bag 0</a>
+    <a class="nav-end" href="index.html#notify">Notify me</a>
   </header>
-  <section class="shop-hero">
-    <img src="images/contact-hero.jpg?v=2" alt="Shadowbanned" />
-    <div class="shop-hero-copy">
-      <div class="kicker">Drop 01 · Restricted visibility</div>
-      <div>
-        <h1><span class="redact">Send a signal.</span></h1>
-        <p class="lede"><span class="redact">Name, email, and what you need. It opens in your mail app.</span></p>
-      </div>
+  <main class="sheet">
+    <div class="sheet-tooth" aria-hidden="true"></div>
+    <div class="file-banner">
+      <span>Shadowbanned</span>
+      <span>SB-RDP01-00001</span>
+      <span>Drop 01</span>
     </div>
-  </section>
-  <section class="section">
-    <form data-contact>
-      <input name="name" placeholder="Name" required />
-      <input name="email" type="email" placeholder="Email" required />
-      <textarea name="message" rows="6" placeholder="What do you need?" required></textarea>
-      <button class="btn" type="submit">SEND</button>
-    </form>
-    <p class="notice" style="margin-top:18px"><span class="redact">This button sends your message to info@shadowbanned.com.</span></p>
-  </section>
-  <footer><div>@shadowbannedofficial</div><div>info@shadowbannedofficial.com</div></footer>
+    <section class="section">
+      <div class="contact-grid">
+        <div>
+          <p class="doc-label">Drop 01</p>
+          <h2>Contact</h2>
+          <p>Leave an email for drop news, or write with a question.</p>
+          <form class="signup signup-block" data-notify>
+            <div class="signup-row">
+              <label class="signup-email"><span class="sr-only">Email</span>
+                <input type="email" name="email" placeholder="Email" autocomplete="email" />
+              </label>
+              <button class="btn" type="submit">Notify me</button>
+            </div>
+            <p class="consent">Drop news only. Unsubscribe anytime.</p>
+          </form>
+          <div class="signup-success-demo" hidden data-notify-success>
+            <p class="signup-success">You’re on the list.</p>
+          </div>
+          <form data-contact style="margin-top:28px">
+            <input name="name" placeholder="Name" required />
+            <input name="email" type="email" placeholder="Email" required />
+            <textarea name="message" rows="6" placeholder="What do you need?" required></textarea>
+            <button class="btn" type="submit">Send</button>
+          </form>
+          <p class="muted" style="margin-top:18px">Questions: info@shadowbannedofficial.com</p>
+        </div>
+        <figure class="exhibit">
+          <div class="print clip-r rot-b">
+            <div class="print-mat">
+              <div class="print-film">
+                <img src="images/contact-hero.jpg" alt="Person on a phone, Brooklyn Bridge behind" />
+              </div>
+            </div>
+          </div>
+          <div class="exhibit-meta"><span class="exhibit-id">EXHIBIT P</span><span class="exhibit-tag">Look 04</span></div>
+        </figure>
+      </div>
+    </section>
+    <footer>
+      <p class="clip-credit">Paper-clip photograph: Svdmolen, Wikimedia Commons, CC BY 2.5.</p>
+      <div class="footer-meta">
+        <div>@shadowbannedofficial</div>
+        <div>info@shadowbannedofficial.com</div>
+      </div>
+    </footer>
+  </main>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <filter id="film-look" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="11" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" result="mono" values="0.3333 0.3333 0.3333 0 0 0.3333 0.3333 0.3333 0 0 0.3333 0.3333 0.3333 0 0 0 0 0 1 0"/>
+      <feComponentTransfer in="mono" result="grain">
+        <feFuncR type="linear" slope="0.55" intercept="0.225"/>
+        <feFuncG type="linear" slope="0.55" intercept="0.225"/>
+        <feFuncB type="linear" slope="0.55" intercept="0.225"/>
+        <feFuncA type="constant" intercept="1"/>
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" in2="grain" mode="overlay" result="grained"/>
+      <feComposite in="grained" in2="SourceGraphic" operator="in"/>
+    </filter>
+  </svg>
   <script src="app.js"></script>
 </body>
 </html>

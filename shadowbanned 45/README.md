@@ -14,7 +14,7 @@ Pages:
 
 ## Change the obvious stuff
 - Prices and names live in `shop.html` (`data-name`, `data-price` is cents: 4800 = $48).
-- Email address is `hello@shadowbanned.xyz` in `contact.html` and `app.js`.
+- Email address is `info@shadowbannedofficial.com` in `contact.html` and `app.js`.
 - Copy is placeholder. Replace it with your real story before you sell.
 
 ## Put it on the internet
